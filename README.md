@@ -4,6 +4,9 @@ creating an account but make it a speedrun and throw in all the infuriating bits
 <img width="602" height="434" alt="Screenshot 2026-12-12 at 5 04 54 PM" src="https://github.com/user-attachments/assets/822fbc37-12c5-4a86-b093-09d4a1d53b0b" />
 
 
+made using visual studio code and python
+
+
 ## Run instructions
 a macos executable is provided, or you can choose to run the python file yourself
 
