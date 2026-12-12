@@ -6,6 +6,8 @@ from tkcalendar import DateEntry
 import os
 import time
 import pygame
+import random
+from scripts import codething
 
 running = False
 starttime = 0.0
@@ -19,6 +21,8 @@ THEME_FIELD_BG = "#f0f0f0"
 THEME_ACCENT = "#8888cc"
 THEME_ACCENT_FG = "#ffffff"
 
+profileopen = False
+
 username = ""
 password = ""
 firstname = ""
@@ -26,6 +30,884 @@ lastname = ""
 middlename = ""
 fullname = ""
 dob = ""
+emcodetroll = "000000"
+emcodeactual = "000000"
+emcode2troll = "000000"
+emcode2actual = "000000"
+enterintoauth = "000000"
+authcode = "000000"
+
+def win():
+    main_frame.destroy()
+    finaltime = speedruntimer.cget("text")
+    victorysound = os.path.join(BASE_DIR, "assets", "sounds", "victory.mp3")
+    pygame.mixer.music.load(victorysound)
+    pygame.mixer.music.play(loops=-1)
+    speedruntimerframe.destroy()
+    wintext = tk.Label(root, text=f"Congrats, you won with a time of {finaltime}!", font=("Helvetica", 14, "bold")).pack(pady=50)
+
+def stopspeedrun():
+    global running
+    running = False
+    pygame.mixer.music.stop()
+    root.after(3000, win)
+
+def checkenterintoauthcode():
+    global authenticatorframe
+    global enterintoauth
+    thing = authenticatorframe.entercodeframe.codeentry.get()
+    authenticatorframe.entercodeframe.wrongtext.destroy()
+    if thing == enterintoauth:
+        account7()
+        auth2()
+    else:
+        authenticatorframe.entercodeframe.wrongtext = tk.Label(authenticatorframe.entercodeframe, text="Invalid code!", font=("Helvetica", 6, "italic"), fg="#bb3e3e", bg=THEME_BG)
+        authenticatorframe.entercodeframe.wrongtext.place(x=225, y=151, width=40, height=16)
+
+def auth2andahalf(seconds=30):
+    global authenticatorframe
+    if seconds > 0:
+        authenticatorframe.refreshtext.config(text=f"Refresh in: {seconds}")
+        root.after(1000, auth2andahalf, seconds - 1)
+    else:
+        auth2()
+
+def auth2():
+    global authenticatorframe
+    global authcode
+    authcode = codething.generate()
+    for widget in authenticatorframe.winfo_children():
+        widget.destroy()
+    sometext = tk.Label(authenticatorframe, text="TankHub", font=("Helvetica", 8), fg=THEME_FG, bg=THEME_BG)
+    sometext.place(x=188, y=30, width=45, height=16)
+    addbtn = tk.Button(authenticatorframe, text="+", fg=THEME_FG, bg="#bebebe", command=auth1)
+    addbtn.place(x=560, y=15, width=30, height=30)
+    codethingy = tk.Label(authenticatorframe, text=f"{authcode}", fg=THEME_FG, bg=THEME_BG)
+    codethingy.place(x=188, y=45, width=90, height=26)
+    authenticatorframe.refreshtext = tk.Label(authenticatorframe, text="Refresh in: 30", fg=THEME_FG, bg=THEME_BG)
+    authenticatorframe.refreshtext.place(x=300, y=46, width=90, height=26)
+    auth2andahalf()
+    
+
+def auth1():
+    global authenticatorframe
+    authenticatorframe.entercodeframe = tk.Frame(authenticatorframe)
+    authenticatorframe.entercodeframe.place(x=0, y=0, width=600, height=370)
+    authenticatorframe.entercodeframe.sometext = tk.Label(authenticatorframe.entercodeframe, text="Enter the code from the application below.", fg=THEME_FG, bg=THEME_BG)
+    authenticatorframe.entercodeframe.sometext.place(x=135, y=80, width=330, height=30)
+    authenticatorframe.entercodeframe.codeentry = tk.Entry(authenticatorframe.entercodeframe)
+    authenticatorframe.entercodeframe.codeentry.place(x=225, y=120, width=150, height=30)
+    authenticatorframe.entercodeframe.nextbtn = tk.Button(authenticatorframe.entercodeframe, text="Next", fg=THEME_FG, bg="#bebebe", command=checkenterintoauthcode)
+    authenticatorframe.entercodeframe.nextbtn.place(x=250, y=180, width=100, height=30)
+    authenticatorframe.entercodeframe.closebtn = tk.Button(authenticatorframe.entercodeframe, text="X", fg=THEME_FG, bg=THEME_BG, command=authenticatorframe.entercodeframe.destroy)
+    authenticatorframe.entercodeframe.closebtn.place(x=10, y=10, width=30, height=30)
+    authenticatorframe.entercodeframe.wrongtext = tk.Label(authenticatorframe.entercodeframe)
+
+def email10open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="Joshy", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=40, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="Ey bruv do you fancy a cup of teaghfotuuyrnlvbizchg;oigksduoighoawerisudghoruewa;pgjrvaeilzsb;njvrealoinjrzdflvgehsgrazhfij",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=80, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="Blergh", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=200, height=20)
+
+def email9open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="Waredot", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=70, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="Ello your computer has vairus plz call us to fix at 32985734976",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=80, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="Urgent Security Alert", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=200, height=20)
+
+def email8open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="Sidewinder", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=70, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="Looking for heat signatures\nIn your area\n1.3km away!",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=80, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="HOT SINGLE AIM-9'S", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=200, height=20)
+
+def email7open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="Ah Seng", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=60, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="Eyyy sup bro, I heard Ah Beng was causing some trouble with you, how about i give you a loan with the low low interest of 20%? deal?",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=80, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="Some stuff", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=200, height=20)
+
+def email6open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="Someone", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=60, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="What the dog doin?",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=80, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="Something happened - Open to find out more", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=200, height=20)
+
+def email5open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="Ah Beng", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=50, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="WHERE IS MY MONEY?!?!?! I WILL SEND SOMEONE TO SETTLE IT WITH YOU IF YOU CANNOT PAY UP!!!!!!!!! YOU HAVE UNTIL 3PM TOMORROW TO FIGURE IT OUT",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=80, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="WOI", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=200, height=20)
+
+def email4open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "bankpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="IRS", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=30, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    hellotext1 = tk.Label(emailframe.openemailframe, text="Dear Sir/Madam,", fg=THEME_FG, bg=THEME_BG)
+    hellotext1.place(x=100, y=80, width=110, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="Your taxes have not been paid for the last fiscal year. Please rectify this immediately or law enforcement will be sent after you.",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=100, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="[IRS]Unpaid Taxes", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=200, height=20)
+
+def email3open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "bankpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="Bank of Azusawa", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=110, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    hellotext1 = tk.Label(emailframe.openemailframe, text="Dear Customer,", fg=THEME_FG, bg=THEME_BG)
+    hellotext1.place(x=100, y=80, width=110, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="You have not paid your loans in the allowed grace period. Please make payment within the next 7 days or we will take legal action against you.",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=100, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="Unpaid loans", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=200, height=20)
+
+def email2open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "onlytankspfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="OnlyTanks", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=60, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    hellotext1 = tk.Label(emailframe.openemailframe, text="Dear Customer,", fg=THEME_FG, bg=THEME_BG)
+    hellotext1.place(x=100, y=80, width=110, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="Your order for\n1x USED 8.8CM SPRGR. SHELL CASING - BLACK AND SOOTY\nhas succeeded and your package has been handed over to our delivery partner.\nThank you for your purchase on OnlyTanks!",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=100, width=390, height=100)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="[Order #539201539]Order succeeded", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=250, height=20)
+
+def email1open():
+    global emailframe
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "expresspfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="Nagareboshi Express", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=140, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    hellotext1 = tk.Label(emailframe.openemailframe, text="Dear Customer,", fg=THEME_FG, bg=THEME_BG)
+    hellotext1.place(x=100, y=80, width=110, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text="Your parcel with number #86046274810 is now out for delivery and will arrive within the next 4 days.\nThank you for choosing Nagareboshi Express delivery services.",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=100, width=390, height=70)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="[Parcel #860462748710]Out for delivery", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=260, y=35, width=250, height=20)
+
+def emailcodeopen2():
+    global emailframe
+    global emcodetroll
+    global emcodeactual
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "tankhubpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="TankHub", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=50, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    hellotext1 = tk.Label(emailframe.openemailframe, text="Hello, ", fg=THEME_FG, bg=THEME_BG)
+    hellotext1.place(x=100, y=80, width=40, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text=f"This is your One-Time Password for logging into TankHub.\n{emcodetroll}\nDo not tell anyone this code. TankHub staff will never ask for this code.",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=100, width=390, height=70)
+    pfpimage2 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage2.place(x=60, y=185, width=50, height=50)
+    nametext2 = tk.Label(emailframe.openemailframe, text="TankHub", fg=THEME_FG, bg=THEME_BG)
+    nametext2.place(x=120, y=190, width=50, height=20)
+    totext2 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext2.place(x=120, y=215, width=40, height=20)
+    hellotext2 = tk.Label(emailframe.openemailframe, text="Hello, ", fg=THEME_FG, bg=THEME_BG)
+    hellotext2.place(x=100, y=250, width=40, height=20)
+    emailcontent2 = tk.Label(emailframe.openemailframe, text=f"This is your One-Time Password for logging into TankHub.\n{emcodeactual}\nDo not tell anyone this code. TankHub staff will never ask for this code.",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent2.place(x=100, y=280, width=390, height=70)
+    subjecttext2 = tk.Label(emailframe.emailopenframe, text="One-Time Password", fg=THEME_FG, bg=THEME_BG)
+    subjecttext2.place(x=200, y=200, width=210, height=20)
+
+
+def emailcodeopen1():
+    global emailframe
+    global emcodetroll
+    emailframe.openemailframe = tk.Frame(emailframe)
+    emailframe.openemailframe.place(x=0, y=0, width=600, height=370)
+    backbtn = tk.Button(emailframe.openemailframe, text="X", fg=THEME_FG, bg="#bebebe", command=emailframe.openemailframe.destroy)
+    backbtn.place(x=10, y=10, width=30, height=30)
+    pfpimgpath = os.path.join(BASE_DIR, "assets", "images", "tankhubpfp.png")
+    emailframe.pfpimage_img = ImageTk.PhotoImage(Image.open(pfpimgpath).resize((50, 50)))
+    pfpimage1 = tk.Label(emailframe.openemailframe, image=emailframe.pfpimage_img)
+    pfpimage1.place(x=60, y=20, width=50, height=50)
+    nametext1 = tk.Label(emailframe.openemailframe, text="TankHub", fg=THEME_FG, bg=THEME_BG)
+    nametext1.place(x=120, y=25, width=50, height=20)
+    totext1 = tk.Label(emailframe.openemailframe, text="to me", fg=THEME_FG, bg=THEME_BG)
+    totext1.place(x=120, y=50, width=40, height=20)
+    hellotext1 = tk.Label(emailframe.openemailframe, text="Hello, ", fg=THEME_FG, bg=THEME_BG)
+    hellotext1.place(x=100, y=80, width=40, height=20)
+    emailcontent1 = tk.Label(emailframe.openemailframe, text=f"This is your One-Time Password for logging into TankHub.\n{emcodetroll}\nDo not tell anyone this code. TankHub staff will never ask for this code.",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
+    emailcontent1.place(x=100, y=100, width=390, height=70)
+    subjecttext1 = tk.Label(emailframe.openemailframe, text="One-Time Password", fg=THEME_FG, bg=THEME_BG)
+    subjecttext1.place(x=200, y=35, width=210, height=20)
+
+def emailcode3():
+    global emailframe
+    for widget in emailframe.winfo_children():
+        widget.destroy()
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+    emailframe.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
+    emailframe.profilebutton = tk.Button(emailframe, image=emailframe.profilebtn_img, command=profilebutton)
+    emailframe.profilebutton.place(x=560, y=10, width=30, height=30)
+    kgoomailpath = os.path.join(BASE_DIR, "assets", "images", "kgoomail.png")
+    emailframe.kgoomaillogo_img = ImageTk.PhotoImage(Image.open(kgoomailpath).resize((100, 30)))
+    emailframe.kgoomaillogo = tk.Label(emailframe, image=emailframe.kgoomaillogo_img)
+    emailframe.kgoomaillogo.place(x=20, y=10, width=100, height=30)
+    emailframe.inboxbtn = tk.Button(emailframe, text="Inbox", fg=THEME_FG, bg="#d9d9d9", command=lambda: emailframe.emailinboxframe.tkraise())
+    emailframe.inboxbtn.place(x=20, y=60, width=100, height=30)
+    emailframe.spambtn = tk.Button(emailframe, text="Spam", fg=THEME_FG, bg="#d9d9d9", command=lambda: emailframe.emailspamframe.tkraise())
+    emailframe.spambtn.place(x=20, y=110, width=100, height=30)
+    emailframe.trashbtn = tk.Button(emailframe, text="Trash", fg=THEME_FG, bg="#d9d9d9", command=lambda: emailframe.emailtrashframe.tkraise())
+    emailframe.trashbtn.place(x=20, y=160, width=100, height=30)
+    emailframe.emailinboxframe = tk.Frame(emailframe, bg="#929292")
+    emailframe.emailinboxframe.place(x=140, y=50, width=460, height=320)
+    emailframe.emailinboxframe.inboxtext = tk.Label(emailframe.emailinboxframe, text="Inbox", fg=THEME_FG, bg="#929292")
+    emailframe.emailinboxframe.inboxtext.place(x=0, y=0, width=40, height=30)
+    emailframe.emailinboxframe.email1btn = tk.Button(emailframe.emailinboxframe, text=" Nagareboshi Express [Parcel #860462748710]Out for delivery - Dear cu", fg=THEME_FG, bg="#bebebe", command=email1open)
+    emailframe.emailinboxframe.email1btn.place(x=0, y=30, width=460, height=40)
+    emailframe.emailinboxframe.email2btn = tk.Button(emailframe.emailinboxframe, text=" OnlyTanks   [Order #539201539]Order succeeded - Dear customer, Your", fg=THEME_FG, bg="#bebebe", command=email2open)
+    emailframe.emailinboxframe.email2btn.place(x=0, y=70, width=460, height=40)
+    emailframe.emailinboxframe.email3btn = tk.Button(emailframe.emailinboxframe, text=" Bank of Azusawa    Unpaid loans - Dear customer, You have not paid you", fg=THEME_FG, bg="#bebebe", command=email3open)
+    emailframe.emailinboxframe.email3btn.place(x=0, y=110, width=460, height=40)
+    emailframe.emailinboxframe.email4btn = tk.Button(emailframe.emailinboxframe, text=" IRS     [IRS]Unpaid Taxes - Dear Sir/Madam, Your taxes have not been ", fg=THEME_FG, bg="#bebebe", command=email4open)
+    emailframe.emailinboxframe.email4btn.place(x=0, y=150, width=460, height=40)
+    emailframe.emailinboxframe.email5btn = tk.Button(emailframe.emailinboxframe, text=" Ah Beng    WOI - WHERE IS MY MONEY?!?!?! I WILL SEND SOMEONE", fg=THEME_FG, bg="#bebebe", command=email5open)
+    emailframe.emailinboxframe.email5btn.place(x=0, y=190, width=460, height=40)
+    emailframe.emailinboxframe.email6btn = tk.Button(emailframe.emailinboxframe, text=" Someone    Something happened - Open to find out more - What the dog", fg=THEME_FG, bg="#bebebe", command=email6open)
+    emailframe.emailinboxframe.email6btn.place(x=0, y=230, width=460, height=40)
+    emailframe.emailspamframe = tk.Frame(emailframe, bg="#929292")
+    emailframe.emailspamframe.place(x=140, y=50, width=460, height=320)
+    emailframe.emailspamframe.spamtext = tk.Label(emailframe.emailspamframe, text="Spam", fg=THEME_FG, bg="#929292")
+    emailframe.emailspamframe.spamtext.place(x=0, y=0, width=40, height=30)
+    emailframe.emailspamframe.email7btn = tk.Button(emailframe.emailspamframe, text=" Ah Seng    Some stuff - Eyyy sup bro, I heard Ah Beng was causing som", fg=THEME_FG, bg="#bebebe", command=email7open)
+    emailframe.emailspamframe.email7btn.place(x=0, y=30, width=460, height=40)
+    emailframe.emailspamframe.email8btn = tk.Button(emailframe.emailspamframe, text=" Sidewinder    HOT SINGLE AIM-9'S Looking for heat signatures In your a", fg=THEME_FG, bg="#bebebe", command=email8open)
+    emailframe.emailspamframe.email8btn.place(x=0, y=70, width=460, height=40)
+    emailframe.emailspamframe.email9btn = tk.Button(emailframe.emailspamframe, text=" Waredot    Urgent security alert - Ello your computer has vairus plz call u", fg=THEME_FG, bg="#bebebe", command=email9open)
+    emailframe.emailspamframe.email9btn.place(x=0, y=110, width=460, height=40)
+    emailframe.emailtrashframe = tk.Frame(emailframe, bg="#929292")
+    emailframe.emailtrashframe.place(x=140, y=50, width=460, height=320)
+    emailframe.emailtrashframe.trashtext = tk.Label(emailframe.emailtrashframe, text="Trash", fg=THEME_FG, bg="#929292")
+    emailframe.emailtrashframe.trashtext.place(x=0, y=0, width=40, height=30)
+    emailframe.emailtrashframe.email10btn = tk.Button(emailframe.emailtrashframe, text=" Joshy    blergh - Ey bruv do you fancy a cup of teaghfotuuyrnlvbizchg;oigk", fg=THEME_FG, bg="#bebebe", command=email10open)
+    emailframe.emailtrashframe.email10btn.place(x=0, y=30, width=460, height=40)
+    emailframe.emailinboxframe.tkraise()
+
+def emailcode2():
+    global emailframe
+    global emcodeactual
+    emcodeactual = codething.generate()
+    if emailframe.wheretosend == "inbox":
+        for widget in emailframe.emailinboxframe.winfo_children():
+            widget.destroy()
+        emailframe.emailinboxframe.inboxtext = tk.Label(emailframe.emailinboxframe, text="Inbox", fg=THEME_FG, bg="#929292")
+        emailframe.emailinboxframe.inboxtext.place(x=0, y=0, width=40, height=30)
+        emailframe.emailinboxframe.emailcodebtn = tk.Button(emailframe.emailinboxframe, text=" TankHub    One-Time Password - Hello, Here is your One-Time Password", fg=THEME_FG, bg="#bebebe", command=emailcodeopen2)
+        emailframe.emailinboxframe.emailcodebtn.place(x=0, y=30, width=460, height=40)
+        emailframe.emailinboxframe.email1btn = tk.Button(emailframe.emailinboxframe, text=" Nagareboshi Express    [Parcel #860462748710]Out for delivery - Dear", fg=THEME_FG, bg="#bebebe", command=email1open)
+        emailframe.emailinboxframe.email1btn.place(x=0, y=70, width=460, height=40)
+        emailframe.emailinboxframe.email2btn = tk.Button(emailframe.emailinboxframe, text=" OnlyTanks   [Order #539201539]Order succeeded - Dear customer, Your", fg=THEME_FG, bg="#bebebe", command=email2open)
+        emailframe.emailinboxframe.email2btn.place(x=0, y=110, width=460, height=40)
+        emailframe.emailinboxframe.email3btn = tk.Button(emailframe.emailinboxframe, text=" Bank of Azusawa    Unpaid loans - Dear customer, You have not paid you", fg=THEME_FG, bg="#bebebe", command=email3open)
+        emailframe.emailinboxframe.email3btn.place(x=0, y=150, width=460, height=40)
+        emailframe.emailinboxframe.email4btn = tk.Button(emailframe.emailinboxframe, text=" IRS     [IRS]Unpaid Taxes - Dear Sir/Madam, Your taxes have not been ", fg=THEME_FG, bg="#bebebe", command=email4open)
+        emailframe.emailinboxframe.email4btn.place(x=0, y=190, width=460, height=40)
+        emailframe.emailinboxframe.email5btn = tk.Button(emailframe.emailinboxframe, text=" Ah Beng    WOI - WHERE IS MY MONEY?!?!?! I WILL SEND SOMEONE", fg=THEME_FG, bg="#bebebe", command=email5open)
+        emailframe.emailinboxframe.email5btn.place(x=0, y=230, width=460, height=40)
+        emailframe.emailinboxframe.email6btn = tk.Button(emailframe.emailinboxframe, text=" Someone    Something happened - Open to find out more - What the dog", fg=THEME_FG, bg="#bebebe", command=email6open)
+        emailframe.emailinboxframe.email6btn.place(x=0, y=270, width=460, height=40)
+    elif emailframe.wheretosend == "spam":
+        for widget in emailframe.emailspamframe.winfo_children():
+            widget.destroy()
+            emailframe.emailspamframe.spamtext = tk.Label(emailframe.emailspamframe, text="Spam", fg=THEME_FG, bg="#929292")
+        emailframe.emailspamframe.spamtext.place(x=0, y=0, width=40, height=30)
+        emailframe.emailspamframe.emailcodebtn = tk.Button(emailframe.emailspamframe, text=" TankHub    One-Time Password - Hello, Here is your One-Time Password", fg=THEME_FG, bg="#bebebe", command=emailcodeopen2)
+        emailframe.emailspamframe.emailcodebtn.place(x=0, y=30, width=460, height=40)
+        emailframe.emailspamframe.email7btn = tk.Button(emailframe.emailspamframe, text=" Ah Seng    Some stuff - Eyyy sup bro, I heard Ah Beng was causing som", fg=THEME_FG, bg="#bebebe", command=email7open)
+        emailframe.emailspamframe.email7btn.place(x=0, y=70, width=460, height=40)
+        emailframe.emailspamframe.email8btn = tk.Button(emailframe.emailspamframe, text=" Sidewinder    HOT SINGLE AIM-9'S Looking for heat signatures In your a", fg=THEME_FG, bg="#bebebe", command=email8open)
+        emailframe.emailspamframe.email8btn.place(x=0, y=110, width=460, height=40)
+        emailframe.emailspamframe.email9btn = tk.Button(emailframe.emailspamframe, text=" Waredot    Urgent security alert - Ello your computer has vairus plz call u", fg=THEME_FG, bg="#bebebe", command=email9open)
+        emailframe.emailspamframe.email9btn.place(x=0, y=150, width=460, height=40)
+    elif emailframe.wheretosend == "trash":
+        for widget in emailframe.emailtrashframe.winfo_children():
+            widget.destroy()
+        emailframe.emailtrashframe.trashtext = tk.Label(emailframe.emailtrashframe, text="Trash", fg=THEME_FG, bg="#929292")
+        emailframe.emailtrashframe.trashtext.place(x=0, y=0, width=40, height=30)
+        emailframe.emailtrashframe.emailcodebtn = tk.Button(emailframe.emailtrashframe, text=" TankHub    One-Time Password - Hello, Here is your One-Time Password", fg=THEME_FG, bg="#bebebe", command=emailcodeopen2)
+        emailframe.emailtrashframe.emailcodebtn.place(x=0, y=30, width=460, height=40)
+        emailframe.emailtrashframe.email10btn = tk.Button(emailframe.emailtrashframe, text=" Joshy    blergh - Ey bruv do you fancy a cup of teaghfotuuyrnlvbizchg;oigk", fg=THEME_FG, bg="#bebebe", command=email10open)
+        emailframe.emailtrashframe.email10btn.place(x=0, y=70, width=460, height=40)
+    
+def emailcode1():
+    global emailframe
+    global emcodetroll
+    emailframe.wheretosend = ''.join(random.choices(["inbox", "spam", "trash"]))
+    emcodetroll = codething.generate()
+    if emailframe.wheretosend == "inbox":
+        for widget in emailframe.emailinboxframe.winfo_children():
+            widget.destroy()
+        emailframe.emailinboxframe.inboxtext = tk.Label(emailframe.emailinboxframe, text="Inbox", fg=THEME_FG, bg="#929292")
+        emailframe.emailinboxframe.inboxtext.place(x=0, y=0, width=40, height=30)
+        emailframe.emailinboxframe.emailcodebtn = tk.Button(emailframe.emailinboxframe, text=" TankHub    One-Time Password - Hello, Here is your One-Time Password", fg=THEME_FG, bg="#bebebe", command=emailcodeopen1)
+        emailframe.emailinboxframe.emailcodebtn.place(x=0, y=30, width=460, height=40)
+        emailframe.emailinboxframe.email1btn = tk.Button(emailframe.emailinboxframe, text=" Nagareboshi Express    [Parcel #860462748710]Out for delivery - Dear", fg=THEME_FG, bg="#bebebe", command=email1open)
+        emailframe.emailinboxframe.email1btn.place(x=0, y=70, width=460, height=40)
+        emailframe.emailinboxframe.email2btn = tk.Button(emailframe.emailinboxframe, text=" OnlyTanks   [Order #539201539]Order succeeded - Dear customer, Your", fg=THEME_FG, bg="#bebebe", command=email2open)
+        emailframe.emailinboxframe.email2btn.place(x=0, y=110, width=460, height=40)
+        emailframe.emailinboxframe.email3btn = tk.Button(emailframe.emailinboxframe, text=" Bank of Azusawa    Unpaid loans - Dear customer, You have not paid you", fg=THEME_FG, bg="#bebebe", command=email3open)
+        emailframe.emailinboxframe.email3btn.place(x=0, y=150, width=460, height=40)
+        emailframe.emailinboxframe.email4btn = tk.Button(emailframe.emailinboxframe, text=" IRS     [IRS]Unpaid Taxes - Dear Sir/Madam, Your taxes have not been ", fg=THEME_FG, bg="#bebebe", command=email4open)
+        emailframe.emailinboxframe.email4btn.place(x=0, y=190, width=460, height=40)
+        emailframe.emailinboxframe.email5btn = tk.Button(emailframe.emailinboxframe, text=" Ah Beng    WOI - WHERE IS MY MONEY?!?!?! I WILL SEND SOMEONE", fg=THEME_FG, bg="#bebebe", command=email5open)
+        emailframe.emailinboxframe.email5btn.place(x=0, y=230, width=460, height=40)
+        emailframe.emailinboxframe.email6btn = tk.Button(emailframe.emailinboxframe, text=" Someone    Something happened - Open to find out more - What the dog", fg=THEME_FG, bg="#bebebe", command=email6open)
+        emailframe.emailinboxframe.email6btn.place(x=0, y=270, width=460, height=40)
+    elif emailframe.wheretosend == "spam":
+        for widget in emailframe.emailspamframe.winfo_children():
+            widget.destroy()
+            emailframe.emailspamframe.spamtext = tk.Label(emailframe.emailspamframe, text="Spam", fg=THEME_FG, bg="#929292")
+        emailframe.emailspamframe.spamtext.place(x=0, y=0, width=40, height=30)
+        emailframe.emailspamframe.emailcodebtn = tk.Button(emailframe.emailspamframe, text=" TankHub    One-Time Password - Hello, Here is your One-Time Password", fg=THEME_FG, bg="#bebebe", command=emailcodeopen1)
+        emailframe.emailspamframe.emailcodebtn.place(x=0, y=30, width=460, height=40)
+        emailframe.emailspamframe.email7btn = tk.Button(emailframe.emailspamframe, text=" Ah Seng    Some stuff - Eyyy sup bro, I heard Ah Beng was causing som", fg=THEME_FG, bg="#bebebe", command=email7open)
+        emailframe.emailspamframe.email7btn.place(x=0, y=70, width=460, height=40)
+        emailframe.emailspamframe.email8btn = tk.Button(emailframe.emailspamframe, text=" Sidewinder    HOT SINGLE AIM-9'S Looking for heat signatures In your a", fg=THEME_FG, bg="#bebebe", command=email8open)
+        emailframe.emailspamframe.email8btn.place(x=0, y=110, width=460, height=40)
+        emailframe.emailspamframe.email9btn = tk.Button(emailframe.emailspamframe, text=" Waredot    Urgent security alert - Ello your computer has vairus plz call u", fg=THEME_FG, bg="#bebebe", command=email9open)
+        emailframe.emailspamframe.email9btn.place(x=0, y=150, width=460, height=40)
+    elif emailframe.wheretosend == "trash":
+        for widget in emailframe.emailtrashframe.winfo_children():
+            widget.destroy()
+        emailframe.emailtrashframe.trashtext = tk.Label(emailframe.emailtrashframe, text="Trash", fg=THEME_FG, bg="#929292")
+        emailframe.emailtrashframe.trashtext.place(x=0, y=0, width=40, height=30)
+        emailframe.emailtrashframe.emailcodebtn = tk.Button(emailframe.emailtrashframe, text=" TankHub    One-Time Password - Hello, Here is your One-Time Password", fg=THEME_FG, bg="#bebebe", command=emailcodeopen1)
+        emailframe.emailtrashframe.emailcodebtn.place(x=0, y=30, width=460, height=40)
+        emailframe.emailtrashframe.email10btn = tk.Button(emailframe.emailtrashframe, text=" Joshy    blergh - Ey bruv do you fancy a cup of teaghfotuuyrnlvbizchg;oigk", fg=THEME_FG, bg="#bebebe", command=email10open)
+        emailframe.emailtrashframe.email10btn.place(x=0, y=70, width=460, height=40)
+    root.after(10000, emailcode2)
+
+def profilebutton():
+    global profileopen
+    global emailframe
+    if profileopen == False:
+        profileopen = True
+        emailframe.profileframe = tk.Frame(emailframe)
+        emailframe.profileframe.place(x=420, y=50, width=180, height=170)
+        profilepath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+        emailframe.profileframe.profile_img = ImageTk.PhotoImage(Image.open(profilepath).resize((90, 90)))
+        profile = tk.Label(emailframe.profileframe, image=emailframe.profileframe.profile_img)
+        profile.place(x=45, y=10, width=90, height=90)
+        nametext = tk.Label(emailframe.profileframe, text="Josh Haboosh")
+        nametext.place(x=45, y=100, width=90, height=20)
+        emailtext = tk.Label(emailframe.profileframe, text="joshhaboosh@kgoomail.com", font=("Helvetica", 8))
+        emailtext.place(x=20, y=120, width=140, height=20)
+    else:
+        profileopen = False
+        emailframe.profileframe.destroy()
+
+def check3fa():
+    global accountframe
+    global authcode
+    code = accountframe.enterauthcode.get()
+    accountframe.wrongtext.destroy()
+    if code != authcode:
+        accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code == authcode:
+        for widget in accountframe.winfo_children():
+            widget.destroy()
+        stopspeedrun()
+
+def account10():
+    global accountframe
+    global enterintoauth
+    enterintoauth = codething.generate()
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Three-Factor Authentication (3FA)", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
+    accountframe.sometext.place(x=140, y=50, width=320, height=30)
+    accountframe.somemoretext = tk.Label(accountframe, text="Enter the code from authenticator app:", fg=THEME_FG, bg=THEME_BG)
+    accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
+    accountframe.enterauthcode = tk.Entry(accountframe)
+    accountframe.enterauthcode.place(x=250, y=130, width=100, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check3fa)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+
+def check2faagain():
+    global accountframe
+    global emcodeactual
+    email = accountframe.emailentry.get()
+    code = accountframe.codeentry.get()
+    accountframe.wrongtext.destroy()
+    if email == "":
+        accountframe.wrongtext = tk.Label(accountframe, text="Please enter a valid email!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code != emcodeactual:
+        accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code == emcodeactual:
+        account10()
+        
+def captchacheck2():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
+        accountframe.captchaframe.destroy()
+        accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+        accountframe.successtext.place(x=150, y=201, width=300, height=16)
+        root.after(5000, accountframe.successtext.destroy)
+        emailcode1()
+        account9andahalf()
+    else:
+        account9andahalf()
+
+def emcaptcha4():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck2)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
+
+def account10andahalf(seconds=30):
+    global accountframe
+    accountframe.codebtn.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtn.config(text=f'Resend ({seconds})')
+        root.after(1000, account10andahalf, seconds - 1)
+    else:
+        accountframe.codebtn.config(state="normal", text="Resend", command=emcaptcha4)
+
+def account10andaquarter():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=300, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    emailcode3()
+    account10andahalf()
+
+def account9andthreequarters(seconds=30):
+    global accountframe
+    accountframe.codebtn.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtn.config(text=f'Resend ({seconds})')
+        root.after(1000, account9andthreequarters, seconds - 1)
+    else:
+        accountframe.codebtn.config(state="normal", text="Resend", command=emcaptcha3)
+
+def account9andahalf():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=300, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account9andthreequarters()
+
+def captchacheck3():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
+        account10andaquarter()
+    else:
+        account9andahalf()
+
+
+def emcaptcha3():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck3)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
+
+
+def account9():
+    global accountframe
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Two-Factor Authentication (2FA)", font=("Helvetica", 14, "bold"))
+    accountframe.sometext.place(x=140, y=110, width=300, height=30)
+    accountframe.emailtext = tk.Label(accountframe, text="Email", fg=THEME_FG, bg=THEME_BG)
+    accountframe.emailtext.place(x=150, y=140, width=40, height=30)
+    accountframe.codetext = tk.Label(accountframe, text="Code", fg=THEME_FG, bg=THEME_BG)
+    accountframe.codetext.place(x=150, y=170, width=40, height=30)
+    accountframe.emailentry = tk.Entry(accountframe)
+    accountframe.emailentry.place(x=190, y=140, width=240, height=30)
+    accountframe.codeentry = tk.Entry(accountframe)
+    accountframe.codeentry.place(x=190, y=170, width=160, height=30)
+    accountframe.codebtn = tk.Button(accountframe, text="Get code", fg=THEME_FG, bg=THEME_ACCENT, command=emcaptcha3)
+    accountframe.codebtn.place(x=350, y=170, width=80, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check2faagain)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def checkpasswordlogin():
+    global accountframe
+    global username
+    global password
+    un = accountframe.usernameentry.get()
+    pw = accountframe.passwordentry.get()
+    accountframe.wrongtext.destroy()
+    if un != username or pw != password:
+        accountframe.wrongtext = tk.Label(accountframe, text="Incorrect username or passowrd", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=220, y=217, width=150, height=16)
+    else:
+        account9()
+
+def account8():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    thlogopath = os.path.join(BASE_DIR, "assets", "images", "tankhublogo.png")
+    accountframe.thlogo_img = ImageTk.PhotoImage(Image.open(thlogopath).resize((160, 60)))
+    thlogo = tk.Label(accountframe, image=accountframe.thlogo_img)
+    thlogo.place(x=220, y=30, width=160, height=60)
+    sometext = tk.Label(accountframe, text="Log into your account", font=("Helvetica", 14, "bold"))
+    sometext.place(x=210, y=100, width=190, height=30)
+    usernamelabel = tk.Label(accountframe, text="Username*", font=("Helvetica", 6))
+    usernamelabel.place(x=220, y=124, width=45, height=16)
+    passwordlabel = tk.Label(accountframe, text="Password*", font=("Helvetica", 6))
+    passwordlabel.place(x=220, y=170, width=43, height=16)
+    accountframe.usernameentry = tk.Entry(accountframe)
+    accountframe.usernameentry.place(x=220, y=140, width=160, height=30)
+    accountframe.passwordentry = tk.Entry(accountframe, show="*")
+    accountframe.passwordentry.place(x=220, y=186, width=160, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=checkpasswordlogin)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def account7():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Account successfully created!", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
+    accountframe.sometext.place(x=140, y=50, width=320, height=30)
+    accountframe.somemoretext = tk.Label(accountframe, text="Log in to finish setting up your account.", fg=THEME_FG, bg=THEME_BG)
+    accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_BG, command=account8)
+    accountframe.nextbtn.place(x=255, y=130, width=90, height=30)
+
+def account6():
+    global accountframe
+    global enterintoauth
+    enterintoauth = codething.generate()
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Three-Factor Authentication (3FA)", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
+    accountframe.sometext.place(x=140, y=50, width=320, height=30)
+    accountframe.somemoretext = tk.Label(accountframe, text="Enter this code in your authenticator app:", fg=THEME_FG, bg=THEME_BG)
+    accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
+    accountframe.enterintoauthcode = tk.Label(accountframe, text=f"{enterintoauth}", fg=THEME_FG, bg=THEME_BG)
+    accountframe.enterintoauthcode.place(x=250, y=130, width=100, height=30)
+
+def check2fa():
+    global accountframe
+    global emcodeactual
+    email = accountframe.emailentry.get()
+    code = accountframe.codeentry.get()
+    accountframe.wrongtext.destroy()
+    if email == "":
+        accountframe.wrongtext = tk.Label(accountframe, text="Please enter a valid email!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code != emcodeactual:
+        accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code == emcodeactual:
+        account6()
+        
+def captchacheck2():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
+        accountframe.captchaframe.destroy()
+        accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+        accountframe.successtext.place(x=150, y=201, width=300, height=16)
+        root.after(5000, accountframe.successtext.destroy)
+        emailcode1()
+        account3andahalf()
+    else:
+        account3andahalf()
+
+def emcaptcha2():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck2)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
+
+def account4andahalf(seconds=30):
+    global accountframe
+    accountframe.codebtn.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtn.config(text=f'Resend ({seconds})')
+        root.after(1000, account4andahalf, seconds - 1)
+    else:
+        accountframe.codebtn.config(state="normal", text="Resend", command=emcaptcha2)
+
+def account4andaquarter():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=300, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account4andahalf()
+
+def account3andthreequarters(seconds=30):
+    global accountframe
+    accountframe.codebtn.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtn.config(text=f'Resend ({seconds})')
+        root.after(1000, account3andthreequarters, seconds - 1)
+    else:
+        accountframe.codebtn.config(state="normal", text="Resend", command=emcaptcha1)
+
+def account3andahalf():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=300, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account3andthreequarters()
+
+def captchacheck1():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
+        account4andaquarter()
+    else:
+        account3andahalf()
+
+
+def emcaptcha1():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck1)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
+
+def account3():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Two-Factor Authentication (2FA)", font=("Helvetica", 14, "bold"))
+    accountframe.sometext.place(x=140, y=110, width=300, height=30)
+    accountframe.emailtext = tk.Label(accountframe, text="Email", fg=THEME_FG, bg=THEME_BG)
+    accountframe.emailtext.place(x=150, y=140, width=40, height=30)
+    accountframe.codetext = tk.Label(accountframe, text="Code", fg=THEME_FG, bg=THEME_BG)
+    accountframe.codetext.place(x=150, y=170, width=40, height=30)
+    accountframe.emailentry = tk.Entry(accountframe)
+    accountframe.emailentry.place(x=190, y=140, width=240, height=30)
+    accountframe.codeentry = tk.Entry(accountframe)
+    accountframe.codeentry.place(x=190, y=170, width=160, height=30)
+    accountframe.codebtn = tk.Button(accountframe, text="Get code", fg=THEME_FG, bg=THEME_ACCENT, command=emcaptcha1)
+    accountframe.codebtn.place(x=350, y=170, width=80, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check2fa)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def checksq():
+    global accountframe
+    sq1 = accountframe.sq1.get()
+    sq2 = accountframe.sq2.get()
+    sq3 = accountframe.sq3.get()
+    sq1ans = accountframe.sq1entry.get()
+    sq2ans = accountframe.sq2entry.get()
+    sq3ans = accountframe.sq3entry.get()
+    accountframe.wrongtext.destroy()
+    if sq1 == sq2 or sq1 == sq3 or sq2 == sq3:
+        accountframe.wrongtext = tk.Label(accountframe, text="Please select different security questions for every entry!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=215, y=299, width=190, height=16)
+    elif sq1 == "Select a security question" or sq2 == "Select a security question" or sq3 == "Select a security question" or sq1ans == "" or sq2ans == "" or sq3ans == "":
+        accountframe.wrongtext = tk.Label(accountframe, text="Please fill in all required fields!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=215, y=299, width=150, height=16)
+    else:
+        account3()
+
+def account2():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sq1 = tk.StringVar()
+    accountframe.sq1.set("Select a security question")
+    accountframe.sq2 = tk.StringVar()
+    accountframe.sq2.set("Select a security question")
+    accountframe.sq3 = tk.StringVar()
+    accountframe.sq3.set("Select a security question")
+    sometext = tk.Label(accountframe, text="Set up security questions", font=("Helvetica", 14, "bold"))
+    sometext.place(x=185, y=40, width=239, height=30)
+    sq1text = tk.Label(accountframe, text="Security question 1*", font=("Helvetica", 6))
+    sq1text.place(x=215, y=70, width=80, height=16)
+    sq2text = tk.Label(accountframe, text="Security question 2*", font=("Helvetica", 6))
+    sq2text.place(x=215, y=146, width=80, height=16)
+    sq3text = tk.Label(accountframe, text="Security question 3*", font=("Helvetica", 6))
+    sq3text.place(x=215, y=222, width=80, height=16)
+    accountframe.sq1menu = tk.OptionMenu(accountframe, accountframe.sq1, "In what city were you born?", "What is the name of your favorite pet?", "What is your mother's maiden name?", "What high school did you attend?", "What was the name of your elementary school?", "What is your favourite colour?", "What was the name of the street you grew up on?")
+    accountframe.sq1menu.place(x=215, y=86, width=150, height=30)
+    accountframe.sq2menu = tk.OptionMenu(accountframe, accountframe.sq2, "In what city were you born?", "What is the name of your favorite pet?", "What is your mother's maiden name?", "What high school did you attend?", "What was the name of your elementary school?", "What is your favourite colour?", "What was the name of the street you grew up on?")
+    accountframe.sq2menu.place(x=215, y=162, width=150, height=30)
+    accountframe.sq3menu = tk.OptionMenu(accountframe, accountframe.sq3, "In what city were you born?", "What is the name of your favorite pet?", "What is your mother's maiden name?", "What high school did you attend?", "What was the name of your elementary school?", "What is your favourite colour?", "What was the name of the street you grew up on?")
+    accountframe.sq3menu.place(x=215, y=238, width=150, height=30)
+    accountframe.sq1entry = tk.Entry(accountframe)
+    accountframe.sq1entry.place(x=215, y=116, width=150, height=30)
+    accountframe.sq2entry = tk.Entry(accountframe)
+    accountframe.sq2entry.place(x=215, y=192, width=150, height=30)
+    accountframe.sq3entry = tk.Entry(accountframe)
+    accountframe.sq3entry.place(x=215, y=268, width=150, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=checksq)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+    
 
 def checkpersonalinfo():
     global accountframe
@@ -44,42 +926,40 @@ def checkpersonalinfo():
         accountframe.wrongtext.place(x=220, y=309, width=150, height=16)
     elif middlename == "":
         fullname = firstname + " " + lastname
+        account2()
     else:
         fullname = firstname + " " + middlename + " " + lastname
+        account2()
 
 def account1():
     global accountframe
     for widget in accountframe.winfo_children():
         widget.destroy()
-    thlogopath = os.path.join(BASE_DIR, "assets", "images", "tankhublogo.png")
-    accountframe.thlogo_img = ImageTk.PhotoImage(Image.open(thlogopath).resize((160, 60)))
-    thlogo = tk.Label(accountframe, image=accountframe.thlogo_img)
-    thlogo.place(x=220, y=30, width=160, height=60)
     sometext = tk.Label(accountframe, text="Enter your details")
-    sometext.place(x=220, y=90, width=160, height=30)
+    sometext.place(x=220, y=30, width=160, height=30)
     firstnamelabel = tk.Label(accountframe, text="First Name*", font=("Helvetica", 6))
-    firstnamelabel.place(x=220, y=124, width=45, height=16)
+    firstnamelabel.place(x=220, y=64, width=45, height=16)
     lastnamelabel = tk.Label(accountframe, text="Last Name*", font=("Helvetica", 6))
-    lastnamelabel.place(x=220, y=170, width=45, height=16)
+    lastnamelabel.place(x=220, y=110, width=45, height=16)
     middlenamelabel = tk.Label(accountframe, text="Middle Name", font=("Helvetica", 6))
-    middlenamelabel.place(x=220, y=216, width=70, height=16)
+    middlenamelabel.place(x=220, y=156, width=50, height=16)
     doblabel = tk.Label(accountframe, text="Date of Birth*", font=("Helvetica", 6))
-    doblabel.place(x=220, y=262, width=70, height=16)
+    doblabel.place(x=220, y=202, width=50, height=16)
     accountframe.firstnameentry = tk.Entry(accountframe)
-    accountframe.firstnameentry.place(x=220, y=140, width=160, height=30)
+    accountframe.firstnameentry.place(x=220, y=80, width=160, height=30)
     accountframe.lastnameentry = tk.Entry(accountframe)
-    accountframe.lastnameentry.place(x=220, y=186, width=160, height=30)
+    accountframe.lastnameentry.place(x=220, y=126, width=160, height=30)
     accountframe.middlenameentry = tk.Entry(accountframe)
-    accountframe.middlenameentry.place(x=220, y=232, width=160, height=30)
+    accountframe.middlenameentry.place(x=220, y=172, width=160, height=30)
     accountframe.dobentry = DateEntry(accountframe, date_pattern="dd-mm-yyyy")
-    accountframe.dobentry.place(x=220, y=278, width=160, height=30)
+    accountframe.dobentry.place(x=220, y=218, width=160, height=30)
     accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=checkpersonalinfo)
     accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
     accountframe.wrongtext = tk.Label(accountframe)
 
 def checkpasswordstrength(password):
     global accountframe
-    if len(password) < 8 or not any(char.isdigit() for char in password) or not any(char.isalpha() for char in password) or not any(char.isupper() for char in password) or not any(char.islower() for char in password) or not any(char in "!@#$%^&*()-_=+[{]}\|;:'\",<.>/?`~" for char in password):
+    if len(password) < 8 or not any(char.isdigit() for char in password) or not any(char.isalpha() for char in password) or not any(char.isupper() for char in password) or not any(char.islower() for char in password) or not any(char in "!@#$%^&*()-_=+[{]}\\|;:'\",<.>/?`~" for char in password):
         accountframe.wrongtext.destroy()
         accountframe.wrongtext = tk.Label(accountframe, text="Password needs to include the following:\n- At least 8 characters\n- At least 1 number\n- At least 1 uppercase letter\n- At least 1 lowercase letter\n- At least 1 special character", font=("Helvetica", 6, "italic"), fg="#bb3e3e", justify="left")
         accountframe.wrongtext.place(x=220, y=261, width=140, height=55)
@@ -140,9 +1020,9 @@ def loadeverything():
     accountframe.wrongtext = tk.Label(accountframe)
     emailframe = tk.Frame(main_frame)
     emailframe.place(x=0, y=30, width=600, height=370)
-    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profilebtn.png")
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
     emailframe.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
-    emailframe.profilebutton = tk.Button(emailframe, image=emailframe.profilebtn_img)
+    emailframe.profilebutton = tk.Button(emailframe, image=emailframe.profilebtn_img, command=profilebutton)
     emailframe.profilebutton.place(x=560, y=10, width=30, height=30)
     kgoomailpath = os.path.join(BASE_DIR, "assets", "images", "kgoomail.png")
     emailframe.kgoomaillogo_img = ImageTk.PhotoImage(Image.open(kgoomailpath).resize((100, 30)))
@@ -158,37 +1038,41 @@ def loadeverything():
     emailframe.emailinboxframe.place(x=140, y=50, width=460, height=320)
     emailframe.emailinboxframe.inboxtext = tk.Label(emailframe.emailinboxframe, text="Inbox", fg=THEME_FG, bg="#929292")
     emailframe.emailinboxframe.inboxtext.place(x=0, y=0, width=40, height=30)
-    emailframe.emailinboxframe.email1btn = tk.Button(emailframe.emailinboxframe, text=" Nagareboshi Express [Parcel #860462748710]Out for delivery - Dear cu", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailinboxframe.email1btn = tk.Button(emailframe.emailinboxframe, text=" Nagareboshi Express [Parcel #860462748710]Out for delivery - Dear cu", fg=THEME_FG, bg="#bebebe", command=email1open)
     emailframe.emailinboxframe.email1btn.place(x=0, y=30, width=460, height=40)
-    emailframe.emailinboxframe.email2btn = tk.Button(emailframe.emailinboxframe, text=" OnlyTanks   [Order #539201539]Order succeeded - Dear customer, Your", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailinboxframe.email2btn = tk.Button(emailframe.emailinboxframe, text=" OnlyTanks   [Order #539201539]Order succeeded - Dear customer, Your", fg=THEME_FG, bg="#bebebe", command=email2open)
     emailframe.emailinboxframe.email2btn.place(x=0, y=70, width=460, height=40)
-    emailframe.emailinboxframe.email3btn = tk.Button(emailframe.emailinboxframe, text=" Bank of Azusawa    Unpaid loans - Dear customer, You have not paid you", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailinboxframe.email3btn = tk.Button(emailframe.emailinboxframe, text=" Bank of Azusawa    Unpaid loans - Dear customer, You have not paid you", fg=THEME_FG, bg="#bebebe", command=email3open)
     emailframe.emailinboxframe.email3btn.place(x=0, y=110, width=460, height=40)
-    emailframe.emailinboxframe.email4btn = tk.Button(emailframe.emailinboxframe, text=" IRS     [IRS]Unpaid Taxes - Dear Sir/Madam, Your taxes have not been ", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailinboxframe.email4btn = tk.Button(emailframe.emailinboxframe, text=" IRS     [IRS]Unpaid Taxes - Dear Sir/Madam, Your taxes have not been ", fg=THEME_FG, bg="#bebebe", command=email4open)
     emailframe.emailinboxframe.email4btn.place(x=0, y=150, width=460, height=40)
-    emailframe.emailinboxframe.email5btn = tk.Button(emailframe.emailinboxframe, text=" Ah Beng    WOI - WHERE IS MY MONEY?!?!?! I WILL SEND SOMEONE", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailinboxframe.email5btn = tk.Button(emailframe.emailinboxframe, text=" Ah Beng    WOI - WHERE IS MY MONEY?!?!?! I WILL SEND SOMEONE", fg=THEME_FG, bg="#bebebe", command=email5open)
     emailframe.emailinboxframe.email5btn.place(x=0, y=190, width=460, height=40)
-    emailframe.emailinboxframe.email6btn = tk.Button(emailframe.emailinboxframe, text=" Someone    Something happened - Open to find out more - What the dog", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailinboxframe.email6btn = tk.Button(emailframe.emailinboxframe, text=" Someone    Something happened - Open to find out more - What the dog", fg=THEME_FG, bg="#bebebe", command=email6open)
     emailframe.emailinboxframe.email6btn.place(x=0, y=230, width=460, height=40)
     emailframe.emailspamframe = tk.Frame(emailframe, bg="#929292")
     emailframe.emailspamframe.place(x=140, y=50, width=460, height=320)
     emailframe.emailspamframe.spamtext = tk.Label(emailframe.emailspamframe, text="Spam", fg=THEME_FG, bg="#929292")
     emailframe.emailspamframe.spamtext.place(x=0, y=0, width=40, height=30)
-    emailframe.emailspamframe.email7btn = tk.Button(emailframe.emailspamframe, text=" Ah Seng    Some stuff - Eyyy sup bro, I heard Ah Beng was causing som", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailspamframe.email7btn = tk.Button(emailframe.emailspamframe, text=" Ah Seng    Some stuff - Eyyy sup bro, I heard Ah Beng was causing som", fg=THEME_FG, bg="#bebebe", command=email7open)
     emailframe.emailspamframe.email7btn.place(x=0, y=30, width=460, height=40)
-    emailframe.emailspamframe.email8btn = tk.Button(emailframe.emailspamframe, text=" Sidewinder    HOT SINGLE AIM-9'S Looking for heat signatures In your a", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailspamframe.email8btn = tk.Button(emailframe.emailspamframe, text=" Sidewinder    HOT SINGLE AIM-9'S Looking for heat signatures In your a", fg=THEME_FG, bg="#bebebe", command=email8open)
     emailframe.emailspamframe.email8btn.place(x=0, y=70, width=460, height=40)
-    emailframe.emailspamframe.email9btn = tk.Button(emailframe.emailspamframe, text=" Waredot    Urgent security alert - Ello your computer has vairus plz ca", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailspamframe.email9btn = tk.Button(emailframe.emailspamframe, text=" Waredot    Urgent security alert - Ello your computer has vairus plz call u", fg=THEME_FG, bg="#bebebe", command=email9open)
     emailframe.emailspamframe.email9btn.place(x=0, y=110, width=460, height=40)
     emailframe.emailtrashframe = tk.Frame(emailframe, bg="#929292")
     emailframe.emailtrashframe.place(x=140, y=50, width=460, height=320)
     emailframe.emailtrashframe.trashtext = tk.Label(emailframe.emailtrashframe, text="Trash", fg=THEME_FG, bg="#929292")
     emailframe.emailtrashframe.trashtext.place(x=0, y=0, width=40, height=30)
-    emailframe.emailtrashframe.email10btn = tk.Button(emailframe.emailtrashframe, text=" Joshy    blergh - Ey bruv do you fancy a cup of teaghfotuuyrnlvbizchg;oigk", fg=THEME_FG, bg="#bebebe")
+    emailframe.emailtrashframe.email10btn = tk.Button(emailframe.emailtrashframe, text=" Joshy    blergh - Ey bruv do you fancy a cup of teaghfotuuyrnlvbizchg;oigk", fg=THEME_FG, bg="#bebebe", command=email10open)
     emailframe.emailtrashframe.email10btn.place(x=0, y=30, width=460, height=40)
     emailframe.emailinboxframe.tkraise()
     authenticatorframe = tk.Frame(main_frame)
     authenticatorframe.place(x=0, y=30, width=600, height=370)
+    sometext = tk.Label(authenticatorframe, text="No codes to show", fg=THEME_FG, bg=THEME_BG)
+    sometext.place(x=120, y=30, width=360, height=30)
+    authenticatorframe.addbtn = tk.Button(authenticatorframe, text="+", fg=THEME_FG, bg=THEME_BG, command=auth1)
+    authenticatorframe.addbtn.place(x=560, y=15, width=30, height=30)
     tabswitcherac = tk.Frame(main_frame, bg="#838383")
     tabswitcherac.place(x=0, y=0, width=600, height=30)
     acac = tk.Label(tabswitcherac, text="Account", fg=THEME_FG, bg=THEME_BG)
@@ -224,6 +1108,22 @@ def startspeedrun():
     updatetimer()
     root.update()
 
+def instructionscreen():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    introscr = tk.Frame(main_frame)
+    introscr.place(x=0, y=0, width=600, height=400)
+
+    acs = tk.Label(introscr, text="Please don't enter any real information", wraplength=370, font=("Helvetica", 20, "bold"))
+    acs.place(x=115, y=110, width=370, height=70)
+
+    startbtn = tk.Button(introscr, text="Start", fg=THEME_FG, bg=THEME_ACCENT, command=lambda: [startspeedrun(), loadeverything()])
+    startbtn.place(x=252, y=260, width=96, height=32)
+
+    sometext = tk.Label(introscr, text="It's a good practice on the internet, but anyway all the information you will need can be found inside of the different tabs here", wraplength=370, font=("Helvetica", 10))
+    sometext.place(x=120, y=180, width=370, height=70)
+
+
 def introscreen():
     for widget in main_frame.winfo_children():
         widget.destroy()
@@ -231,7 +1131,7 @@ def introscreen():
     introscr.place(x=0, y=0, width=600, height=400)
     acs = tk.Label(introscr, text="Account Creation Speedrun", font=("Helvetica", 20, "bold"), fg=THEME_FG, bg=THEME_BG)
     acs.pack(pady=20)
-    startbtn = tk.Button(introscr, text="Start", font=THEME_FONT, fg=THEME_FG, bg=THEME_ACCENT, command=lambda: [startspeedrun(), loadeverything()])
+    startbtn = tk.Button(introscr, text="Start", font=THEME_FONT, fg=THEME_FG, bg=THEME_ACCENT, command=instructionscreen)
     startbtn.pack(pady=10)
     root.update()
 
