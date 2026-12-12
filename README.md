@@ -19,12 +19,15 @@ run the following commands to run the executable on macos
 
 windows:
 install python, then cd to the directory where budget silly wisher is and run
+
 ```python account-creation-speedrun.py```
 
 macos:
 cd to the directory where budget silly wisher is and run
+
 ```python3 account-creation-speedrun.py```
 
 linux:
 cd to the directory where budget silly wisher is and run
+
 ```python3 account-creation-speedrun.py```
