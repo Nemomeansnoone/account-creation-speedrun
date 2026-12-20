@@ -7,7 +7,7 @@ import os
 import time
 import pygame
 import random
-from scripts import codething
+from scripts import generate
 
 running = False
 starttime = 0.0
@@ -22,20 +22,41 @@ THEME_ACCENT = "#8888cc"
 THEME_ACCENT_FG = "#ffffff"
 
 profileopen = False
+profileopenmg = False
 
 username = ""
-password = ""
+passwordtroll = ""
+passwordactual = ""
 firstname = ""
 lastname = ""
 middlename = ""
 fullname = ""
 dob = ""
+phonenumber = "1"
 emcodetroll = "000000"
 emcodeactual = "000000"
 emcode2troll = "000000"
 emcode2actual = "000000"
+emcode3troll = "000000"
+emcode3actual = "000000"
+mgcodetroll = "000000"
+mgcodeactual = "000000"
+mgcode2troll = "000000"
+mgcode2actual = "000000"
+mgcode3troll = "000000"
+mgcode3actual = "000000"
 enterintoauth = "000000"
 authcode = "000000"
+
+ijustneedsomethingtobreaktheifs = ""
+
+sq1 = ""
+sa1 = ""
+sq2 = ""
+sa2 = ""
+sq3 = ""
+sa3 = ""
+
 
 def win():
     main_frame.destroy()
@@ -58,7 +79,7 @@ def checkenterintoauthcode():
     thing = authenticatorframe.entercodeframe.codeentry.get()
     authenticatorframe.entercodeframe.wrongtext.destroy()
     if thing == enterintoauth:
-        account7()
+        account8()
         auth2()
     else:
         authenticatorframe.entercodeframe.wrongtext = tk.Label(authenticatorframe.entercodeframe, text="Invalid code!", font=("Helvetica", 6, "italic"), fg="#bb3e3e", bg=THEME_BG)
@@ -75,7 +96,7 @@ def auth2andahalf(seconds=30):
 def auth2():
     global authenticatorframe
     global authcode
-    authcode = codething.generate()
+    authcode = generate.code()
     for widget in authenticatorframe.winfo_children():
         widget.destroy()
     sometext = tk.Label(authenticatorframe, text="TankHub", font=("Helvetica", 8), fg=THEME_FG, bg=THEME_BG)
@@ -87,7 +108,6 @@ def auth2():
     authenticatorframe.refreshtext = tk.Label(authenticatorframe, text="Refresh in: 30", fg=THEME_FG, bg=THEME_BG)
     authenticatorframe.refreshtext.place(x=300, y=46, width=90, height=26)
     auth2andahalf()
-    
 
 def auth1():
     global authenticatorframe
@@ -102,6 +122,253 @@ def auth1():
     authenticatorframe.entercodeframe.closebtn = tk.Button(authenticatorframe.entercodeframe, text="X", fg=THEME_FG, bg=THEME_BG, command=authenticatorframe.entercodeframe.destroy)
     authenticatorframe.entercodeframe.closebtn.place(x=10, y=10, width=30, height=30)
     authenticatorframe.entercodeframe.wrongtext = tk.Label(authenticatorframe.entercodeframe)
+
+def sendtext():
+    global messageframe
+    messageframe.messageframething.errortext = tk.Label (messageframe.messageframething, text="Unable to send message", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+    messageframe.messageframething.errortext.place(x=0, y=323, width=150, height=16)
+    root.after(5000, messageframe.messageframething.errortext.destroy)
+
+def messagecode6():
+    global messageframe
+    global mgcodetroll
+    global mgcodeactual
+    global mgcode2troll
+    global mgcode2actual
+    global mgcode3troll
+    global mgcode3actual
+    mgcode3actual = generate.code()
+    for widget in messageframe.listframething.winfo_children():
+        widget.destroy()
+    for widget in messageframe.messageframething.winfo_children():
+        widget.destroy()
+    messageframe.listframething.whatsitcalled = tk.Frame(messageframe.listframething)
+    messageframe.listframething.whatsitcalled.place(x=0, y=0, width=180, height=60)
+    pfppath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    messageframe.listframething.whatsitcalled.pfp_img = ImageTk.PhotoImage(Image.open(pfppath).resize((40, 40)))
+    messageframe.listframething.whatsitcalled.pfp = tk.Label(messageframe.listframething.whatsitcalled, image=messageframe.listframething.whatsitcalled.pfp_img)
+    messageframe.listframething.whatsitcalled.pfp.place(x=10, y=10, width=40, height=40)
+    messageframe.listframething.whatsitcalled.sendername = tk.Label(messageframe.listframething.whatsitcalled, text="TankHub", font=("Helvetica", 8))
+    messageframe.listframething.whatsitcalled.sendername.place(x=65, y=10, width=50, height=16)
+    messageframe.listframething.whatsitcalled.preview = tk.Label(messageframe.listframething.whatsitcalled, text=f'Your code is {mgcode3actual}. Do not share it with anyone.', font=("Helvetica", 6), wraplength=90)
+    messageframe.listframething.whatsitcalled.preview.place(x=65, y=26, width=90, height=20)
+    messageframe.messageframething.textthing = tk.Entry(messageframe.messageframething)
+    messageframe.messageframething.textthing.place(x=0, y=340, width=360, height=30)
+    messageframe.messageframething.sendbutton = tk.Button(messageframe.messageframething, text="Send", fg=THEME_FG, command=sendtext)
+    messageframe.messageframething.sendbutton.place(x=360, y=340, width=60, height=30)
+    messageframe.messageframething.text1 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodetroll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text1.place(x=20, y=100, width=250, height=30)
+    messageframe.messageframething.text2 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodeactual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text2.place(x=20, y=140, width=250, height=30)
+    messageframe.messageframething.text3 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode2troll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text3.place(x=20, y=180, width=250, height=30)
+    messageframe.messageframething.text4 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode2actual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text4.place(x=20, y=220, width=250, height=30)
+    messageframe.messageframething.text5 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode3troll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text5.place(x=20, y=260, width=250, height=30)
+    messageframe.messageframething.text6 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode3actual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text6.place(x=20, y=300, width=250, height=30)
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+    messageframe.messageframething.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
+    messageframe.messageframething.profilebutton = tk.Button(messageframe.messageframething, image=messageframe.messageframething.profilebtn_img, command=profilebuttonmg)
+    messageframe.messageframething.profilebutton.place(x=380, y=10, width=30, height=30)
+
+def messagecode5():
+    global messageframe
+    global mgcodetroll
+    global mgcodeactual
+    global mgcode2troll
+    global mgcode2actual
+    global mgcode3troll
+    mgcode3troll = generate.code()
+    for widget in messageframe.listframething.winfo_children():
+        widget.destroy()
+    for widget in messageframe.messageframething.winfo_children():
+        widget.destroy()
+    messageframe.listframething.whatsitcalled = tk.Frame(messageframe.listframething)
+    messageframe.listframething.whatsitcalled.place(x=0, y=0, width=180, height=60)
+    pfppath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    messageframe.listframething.whatsitcalled.pfp_img = ImageTk.PhotoImage(Image.open(pfppath).resize((40, 40)))
+    messageframe.listframething.whatsitcalled.pfp = tk.Label(messageframe.listframething.whatsitcalled, image=messageframe.listframething.whatsitcalled.pfp_img)
+    messageframe.listframething.whatsitcalled.pfp.place(x=10, y=10, width=40, height=40)
+    messageframe.listframething.whatsitcalled.sendername = tk.Label(messageframe.listframething.whatsitcalled, text="TankHub", font=("Helvetica", 8))
+    messageframe.listframething.whatsitcalled.sendername.place(x=65, y=10, width=50, height=16)
+    messageframe.listframething.whatsitcalled.preview = tk.Label(messageframe.listframething.whatsitcalled, text=f'Your code is {mgcode3troll}. Do not share it with anyone.', font=("Helvetica", 6), wraplength=90)
+    messageframe.listframething.whatsitcalled.preview.place(x=65, y=26, width=90, height=20)
+    messageframe.messageframething.textthing = tk.Entry(messageframe.messageframething)
+    messageframe.messageframething.textthing.place(x=0, y=340, width=360, height=30)
+    messageframe.messageframething.sendbutton = tk.Button(messageframe.messageframething, text="Send", fg=THEME_FG, command=sendtext)
+    messageframe.messageframething.sendbutton.place(x=360, y=340, width=60, height=30)
+    messageframe.messageframething.text1 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodetroll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text1.place(x=20, y=140, width=250, height=30)
+    messageframe.messageframething.text2 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodeactual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text2.place(x=20, y=180, width=250, height=30)
+    messageframe.messageframething.text3 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode2troll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text3.place(x=20, y=220, width=250, height=30)
+    messageframe.messageframething.text4 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode2actual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text4.place(x=20, y=260, width=250, height=30)
+    messageframe.messageframething.text5 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode3troll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text5.place(x=20, y=300, width=250, height=30)
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+    messageframe.messageframething.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
+    messageframe.messageframething.profilebutton = tk.Button(messageframe.messageframething, image=messageframe.messageframething.profilebtn_img, command=profilebuttonmg)
+    messageframe.messageframething.profilebutton.place(x=380, y=10, width=30, height=30)
+    root.after(10000, messagecode6)
+
+def messagecode4():
+    global messageframe
+    global mgcodetroll
+    global mgcodeactual
+    global mgcode2troll
+    global mgcode2actual
+    mgcode2actual = generate.code()
+    for widget in messageframe.listframething.winfo_children():
+        widget.destroy()
+    for widget in messageframe.messageframething.winfo_children():
+        widget.destroy()
+    messageframe.listframething.whatsitcalled = tk.Frame(messageframe.listframething)
+    messageframe.listframething.whatsitcalled.place(x=0, y=0, width=180, height=60)
+    pfppath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    messageframe.listframething.whatsitcalled.pfp_img = ImageTk.PhotoImage(Image.open(pfppath).resize((40, 40)))
+    messageframe.listframething.whatsitcalled.pfp = tk.Label(messageframe.listframething.whatsitcalled, image=messageframe.listframething.whatsitcalled.pfp_img)
+    messageframe.listframething.whatsitcalled.pfp.place(x=10, y=10, width=40, height=40)
+    messageframe.listframething.whatsitcalled.sendername = tk.Label(messageframe.listframething.whatsitcalled, text="TankHub", font=("Helvetica", 8))
+    messageframe.listframething.whatsitcalled.sendername.place(x=65, y=10, width=50, height=16)
+    messageframe.listframething.whatsitcalled.preview = tk.Label(messageframe.listframething.whatsitcalled, text=f'Your code is {mgcode2actual}. Do not share it with anyone.', font=("Helvetica", 6), wraplength=90)
+    messageframe.listframething.whatsitcalled.preview.place(x=65, y=26, width=90, height=20)
+    messageframe.messageframething.textthing = tk.Entry(messageframe.messageframething)
+    messageframe.messageframething.textthing.place(x=0, y=340, width=360, height=30)
+    messageframe.messageframething.sendbutton = tk.Button(messageframe.messageframething, text="Send", fg=THEME_FG, command=sendtext)
+    messageframe.messageframething.sendbutton.place(x=360, y=340, width=60, height=30)
+    messageframe.messageframething.text1 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodetroll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text1.place(x=20, y=180, width=250, height=30)
+    messageframe.messageframething.text2 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodeactual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text2.place(x=20, y=220, width=250, height=30)
+    messageframe.messageframething.text3 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode2troll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text3.place(x=20, y=260, width=250, height=30)
+    messageframe.messageframething.text4 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode2actual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text4.place(x=20, y=300, width=250, height=30)
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+    messageframe.messageframething.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
+    messageframe.messageframething.profilebutton = tk.Button(messageframe.messageframething, image=messageframe.messageframething.profilebtn_img, command=profilebuttonmg)
+    messageframe.messageframething.profilebutton.place(x=380, y=10, width=30, height=30)
+
+def messagecode3():
+    global messageframe
+    global mgcodetroll
+    global mgcodeactual
+    global mgcode2troll
+    mgcode2troll = generate.code()
+    for widget in messageframe.listframething.winfo_children():
+        widget.destroy()
+    for widget in messageframe.messageframething.winfo_children():
+        widget.destroy()
+    messageframe.listframething.whatsitcalled = tk.Frame(messageframe.listframething)
+    messageframe.listframething.whatsitcalled.place(x=0, y=0, width=180, height=60)
+    pfppath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    messageframe.listframething.whatsitcalled.pfp_img = ImageTk.PhotoImage(Image.open(pfppath).resize((40, 40)))
+    messageframe.listframething.whatsitcalled.pfp = tk.Label(messageframe.listframething.whatsitcalled, image=messageframe.listframething.whatsitcalled.pfp_img)
+    messageframe.listframething.whatsitcalled.pfp.place(x=10, y=10, width=40, height=40)
+    messageframe.listframething.whatsitcalled.sendername = tk.Label(messageframe.listframething.whatsitcalled, text="TankHub", font=("Helvetica", 8))
+    messageframe.listframething.whatsitcalled.sendername.place(x=65, y=10, width=50, height=16)
+    messageframe.listframething.whatsitcalled.preview = tk.Label(messageframe.listframething.whatsitcalled, text=f'Your code is {mgcode2troll}. Do not share it with anyone.', font=("Helvetica", 6), wraplength=90)
+    messageframe.listframething.whatsitcalled.preview.place(x=65, y=26, width=90, height=20)
+    messageframe.messageframething.textthing = tk.Entry(messageframe.messageframething)
+    messageframe.messageframething.textthing.place(x=0, y=340, width=360, height=30)
+    messageframe.messageframething.sendbutton = tk.Button(messageframe.messageframething, text="Send", fg=THEME_FG, command=sendtext)
+    messageframe.messageframething.sendbutton.place(x=360, y=340, width=60, height=30)
+    messageframe.messageframething.text1 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodetroll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text1.place(x=20, y=220, width=250, height=30)
+    messageframe.messageframething.text2 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodeactual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text2.place(x=20, y=260, width=250, height=30)
+    messageframe.messageframething.text3 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcode2troll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text3.place(x=20, y=300, width=250, height=30)
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+    messageframe.messageframething.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
+    messageframe.messageframething.profilebutton = tk.Button(messageframe.messageframething, image=messageframe.messageframething.profilebtn_img, command=profilebuttonmg)
+    messageframe.messageframething.profilebutton.place(x=380, y=10, width=30, height=30)
+    root.after(10000, messagecode4)
+
+def messagecode2():
+    global messageframe
+    global mgcodetroll
+    global mgcodeactual
+    mgcodeactual = generate.code()
+    for widget in messageframe.listframething.winfo_children():
+        widget.destroy()
+    for widget in messageframe.messageframething.winfo_children():
+        widget.destroy()
+    messageframe.listframething.whatsitcalled = tk.Frame(messageframe.listframething)
+    messageframe.listframething.whatsitcalled.place(x=0, y=0, width=180, height=60)
+    pfppath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    messageframe.listframething.whatsitcalled.pfp_img = ImageTk.PhotoImage(Image.open(pfppath).resize((40, 40)))
+    messageframe.listframething.whatsitcalled.pfp = tk.Label(messageframe.listframething.whatsitcalled, image=messageframe.listframething.whatsitcalled.pfp_img)
+    messageframe.listframething.whatsitcalled.pfp.place(x=10, y=10, width=40, height=40)
+    messageframe.listframething.whatsitcalled.sendername = tk.Label(messageframe.listframething.whatsitcalled, text="TankHub", font=("Helvetica", 8))
+    messageframe.listframething.whatsitcalled.sendername.place(x=65, y=10, width=50, height=16)
+    messageframe.listframething.whatsitcalled.preview = tk.Label(messageframe.listframething.whatsitcalled, text=f'Your code is {mgcodeactual}. Do not share it with anyone.', font=("Helvetica", 6), wraplength=90)
+    messageframe.listframething.whatsitcalled.preview.place(x=65, y=26, width=90, height=20)
+    messageframe.messageframething.textthing = tk.Entry(messageframe.messageframething)
+    messageframe.messageframething.textthing.place(x=0, y=340, width=360, height=30)
+    messageframe.messageframething.sendbutton = tk.Button(messageframe.messageframething, text="Send", fg=THEME_FG, command=sendtext)
+    messageframe.messageframething.sendbutton.place(x=360, y=340, width=60, height=30)
+    messageframe.messageframething.text1 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodetroll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text1.place(x=20, y=260, width=250, height=30)
+    messageframe.messageframething.text2 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodeactual}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text2.place(x=20, y=300, width=250, height=30)
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+    messageframe.messageframething.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
+    messageframe.messageframething.profilebutton = tk.Button(messageframe.messageframething, image=messageframe.messageframething.profilebtn_img, command=profilebuttonmg)
+    messageframe.messageframething.profilebutton.place(x=380, y=10, width=30, height=30)
+
+def messagecode1():
+    global messageframe
+    global mgcodetroll
+    mgcodetroll = generate.code()
+    for widget in messageframe.listframething.winfo_children():
+        widget.destroy()
+    for widget in messageframe.messageframething.winfo_children():
+        widget.destroy()
+    messageframe.listframething.whatsitcalled = tk.Frame(messageframe.listframething)
+    messageframe.listframething.whatsitcalled.place(x=0, y=0, width=180, height=60)
+    pfppath = os.path.join(BASE_DIR, "assets", "images", "stdpfp.png")
+    messageframe.listframething.whatsitcalled.pfp_img = ImageTk.PhotoImage(Image.open(pfppath).resize((40, 40)))
+    messageframe.listframething.whatsitcalled.pfp = tk.Label(messageframe.listframething.whatsitcalled, image=messageframe.listframething.whatsitcalled.pfp_img)
+    messageframe.listframething.whatsitcalled.pfp.place(x=10, y=10, width=40, height=40)
+    messageframe.listframething.whatsitcalled.sendername = tk.Label(messageframe.listframething.whatsitcalled, text="TankHub", font=("Helvetica", 8))
+    messageframe.listframething.whatsitcalled.sendername.place(x=65, y=10, width=50, height=16)
+    messageframe.listframething.whatsitcalled.preview = tk.Label(messageframe.listframething.whatsitcalled, text=f'Your code is {mgcodetroll}. Do not share it with anyone.', font=("Helvetica", 6), wraplength=90)
+    messageframe.listframething.whatsitcalled.preview.place(x=65, y=26, width=90, height=20)
+    messageframe.messageframething.textthing = tk.Entry(messageframe.messageframething)
+    messageframe.messageframething.textthing.place(x=0, y=340, width=360, height=30)
+    messageframe.messageframething.sendbutton = tk.Button(messageframe.messageframething, text="Send", fg=THEME_FG, command=sendtext)
+    messageframe.messageframething.sendbutton.place(x=360, y=340, width=60, height=30)
+    messageframe.messageframething.text1 = tk.Label(messageframe.messageframething, text=f'Your code is {mgcodetroll}. Do not share it with anyone.', font=("Helvetica", 8), bg="#ececec")
+    messageframe.messageframething.text1.place(x=20, y=300, width=250, height=30)
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+    messageframe.messageframething.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
+    messageframe.messageframething.profilebutton = tk.Button(messageframe.messageframething, image=messageframe.messageframething.profilebtn_img, command=profilebuttonmg)
+    messageframe.messageframething.profilebutton.place(x=380, y=10, width=30, height=30)
+    root.after(10000, messagecode2)
+
+def profilebuttonmg():
+    global profileopenmg
+    global messageframe
+    if profileopenmg == False:
+        profileopenmg = True
+        messageframe.profileframe = tk.Frame(messageframe)
+        messageframe.profileframe.place(x=420, y=50, width=180, height=170)
+        profilepath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+        messageframe.profileframe.profile_img = ImageTk.PhotoImage(Image.open(profilepath).resize((90, 90)))
+        profile = tk.Label(messageframe.profileframe, image=messageframe.profileframe.profile_img)
+        profile.place(x=45, y=10, width=90, height=90)
+        nametext = tk.Label(messageframe.profileframe, text="Josh Haboosh")
+        nametext.place(x=45, y=100, width=90, height=20)
+        number = tk.Label(messageframe.profileframe, text=f'{phonenumber}', font=("Helvetica", 8))
+        number.place(x=20, y=120, width=140, height=20)
+    else:
+        profileopenmg = False
+        messageframe.profileframe.destroy()
 
 def email10open():
     global emailframe
@@ -331,7 +598,7 @@ def emailcodeopen2():
     hellotext2.place(x=100, y=250, width=40, height=20)
     emailcontent2 = tk.Label(emailframe.openemailframe, text=f"This is your One-Time Password for logging into TankHub.\n{emcodeactual}\nDo not tell anyone this code. TankHub staff will never ask for this code.",wraplength=390, fg=THEME_FG, bg=THEME_BG, justify="left")
     emailcontent2.place(x=100, y=280, width=390, height=70)
-    subjecttext2 = tk.Label(emailframe.emailopenframe, text="One-Time Password", fg=THEME_FG, bg=THEME_BG)
+    subjecttext2 = tk.Label(emailframe.openemailframe, text="One-Time Password", fg=THEME_FG, bg=THEME_BG)
     subjecttext2.place(x=200, y=200, width=210, height=20)
 
 
@@ -412,7 +679,7 @@ def emailcode3():
 def emailcode2():
     global emailframe
     global emcodeactual
-    emcodeactual = codething.generate()
+    emcodeactual = generate.code()
     if emailframe.wheretosend == "inbox":
         for widget in emailframe.emailinboxframe.winfo_children():
             widget.destroy()
@@ -459,7 +726,7 @@ def emailcode1():
     global emailframe
     global emcodetroll
     emailframe.wheretosend = ''.join(random.choices(["inbox", "spam", "trash"]))
-    emcodetroll = codething.generate()
+    emcodetroll = generate.code()
     if emailframe.wheretosend == "inbox":
         for widget in emailframe.emailinboxframe.winfo_children():
             widget.destroy()
@@ -522,7 +789,7 @@ def profilebutton():
         profileopen = False
         emailframe.profileframe.destroy()
 
-def check3fa():
+def check4faagain():
     global accountframe
     global authcode
     code = accountframe.enterauthcode.get()
@@ -535,39 +802,155 @@ def check3fa():
             widget.destroy()
         stopspeedrun()
 
-def account10():
+def account29():
     global accountframe
     global enterintoauth
-    enterintoauth = codething.generate()
+    enterintoauth = generate.code()
     for widget in accountframe.winfo_children():
         widget.destroy()
-    accountframe.sometext = tk.Label(accountframe, text="Three-Factor Authentication (3FA)", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
+    accountframe.sometext = tk.Label(accountframe, text="Four-Factor Authentication (4FA)", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
     accountframe.sometext.place(x=140, y=50, width=320, height=30)
     accountframe.somemoretext = tk.Label(accountframe, text="Enter the code from authenticator app:", fg=THEME_FG, bg=THEME_BG)
     accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
     accountframe.enterauthcode = tk.Entry(accountframe)
     accountframe.enterauthcode.place(x=250, y=130, width=100, height=30)
-    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check3fa)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check4faagain)
     accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
     accountframe.wrongtext = tk.Label(accountframe)
 
+def check3faagainagain():
+    global accountframe
+    global mgcode2actual
+    number = accountframe.numberentry.get()
+    code = accountframe.codeentry.get()
+    accountframe.wrongtext.destroy()
+    if number != phonenumber:
+        accountframe.wrongtext = tk.Label(accountframe, text="Please enter a valid phone number!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=160, height=16)
+    elif code != mgcode2actual:
+        accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code == mgcode2actual:
+        account29()
 
-def check2faagain():
+def captchacheck12():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.numberentry.get() == phonenumber:
+        accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+        accountframe.successtext.place(x=150, y=201, width=300, height=16)
+        root.after(5000, accountframe.successtext.destroy)
+        messagecode5()
+        account27andahalf()
+    else:
+        account27andahalf()
+
+def mgcaptcha6():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck12)
+
+def account28andahalf(seconds=30):
+    global accountframe
+    accountframe.codebtnmg.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtnmg.config(text=f'Resend ({seconds})')
+        root.after(1000, account28andahalf, seconds - 1)
+    else:
+        accountframe.codebtnmg.config(state="normal", text="Resend", command=mgcaptcha6)
+
+def account28andaquarter():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=290, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account28andahalf()
+
+def account27andthreequarters(seconds=30):
+    global accountframe
+    accountframe.codebtnmg.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtnmg.config(text=f'Resend ({seconds})')
+        root.after(1000, account27andthreequarters, seconds - 1)
+    else:
+        accountframe.codebtnmg.config(state="normal", text="Resend", command=mgcaptcha3)
+
+def account27andahalf():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=290, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account27andthreequarters()
+
+def captchacheck11():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.numberentry.get() == phonenumber:
+        account28andaquarter()
+    else:
+        account27andahalf()
+
+def mgcaptcha5():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck11)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe)
+
+def account26():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Three-Factor Authentication (3FA)", font=("Helvetica", 14, "bold"))
+    accountframe.sometext.place(x=135, y=110, width=310, height=30)
+    accountframe.numbertext = tk.Label(accountframe, text="Phone Number", fg=THEME_FG, bg=THEME_BG)
+    accountframe.numbertext.place(x=150, y=140, width=90, height=30)
+    accountframe.codetext = tk.Label(accountframe, text="Code", fg=THEME_FG, bg=THEME_BG)
+    accountframe.codetext.place(x=150, y=170, width=40, height=30)
+    accountframe.numberentry = tk.Entry(accountframe)
+    accountframe.numberentry.place(x=240, y=140, width=190, height=30)
+    accountframe.codeentry = tk.Entry(accountframe)
+    accountframe.codeentry.place(x=190, y=170, width=160, height=30)
+    accountframe.codebtnmg = tk.Button(accountframe, text="Get code", fg=THEME_FG, bg=THEME_BG, command=mgcaptcha3)
+    accountframe.codebtnmg.place(x=350, y=170, width=80, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check3faagainagain)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def check2faagainagain():
     global accountframe
     global emcodeactual
     email = accountframe.emailentry.get()
     code = accountframe.codeentry.get()
     accountframe.wrongtext.destroy()
-    if email == "":
+    if email != "joshhaboosh@kgoomail.com":
         accountframe.wrongtext = tk.Label(accountframe, text="Please enter a valid email!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
     elif code != emcodeactual:
         accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
     elif code == emcodeactual:
-        account10()
+        account26()
         
-def captchacheck2():
+def captchacheck10():
     global accountframe
     checked = accountframe.captchaframe.checkthing.get()
     accountframe.captchaframe.wrongtext.destroy()
@@ -575,14 +958,371 @@ def captchacheck2():
         accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
     elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
-        accountframe.captchaframe.destroy()
-        accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+        emailcode1()
+        account24andahalf()
+    else:
+        account24andahalf()
+
+def emcaptcha6():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck10)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
+
+def account25andahalf(seconds=30):
+    global accountframe
+    accountframe.codebtn.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtn.config(text=f'Resend ({seconds})')
+        root.after(1000, account25andahalf, seconds - 1)
+    else:
+        accountframe.codebtn.config(state="normal", text="Resend", command=emcaptcha6)
+
+def account25andaquarter():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=300, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account25andahalf()
+
+def account24andthreequarters(seconds=30):
+    global accountframe
+    accountframe.codebtn.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtn.config(text=f'Resend ({seconds})')
+        root.after(1000, account24andthreequarters, seconds - 1)
+    else:
+        accountframe.codebtn.config(state="normal", text="Resend", command=emcaptcha3)
+
+def account24andahalf():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=300, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account24andthreequarters()
+
+def captchacheck9():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
+        emailcode3()
+        account25andaquarter()
+    else:
+        account24andahalf()
+
+def emcaptcha5():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck9)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
+
+def account24():
+    global accountframe
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Two-Factor Authentication (2FA)", font=("Helvetica", 14, "bold"))
+    accountframe.sometext.place(x=140, y=110, width=300, height=30)
+    accountframe.emailtext = tk.Label(accountframe, text="Email", fg=THEME_FG, bg=THEME_BG)
+    accountframe.emailtext.place(x=150, y=140, width=40, height=30)
+    accountframe.codetext = tk.Label(accountframe, text="Code", fg=THEME_FG, bg=THEME_BG)
+    accountframe.codetext.place(x=150, y=170, width=40, height=30)
+    accountframe.emailentry = tk.Entry(accountframe)
+    accountframe.emailentry.place(x=190, y=140, width=240, height=30)
+    accountframe.codeentry = tk.Entry(accountframe)
+    accountframe.codeentry.place(x=190, y=170, width=160, height=30)
+    accountframe.codebtn = tk.Button(accountframe, text="Get code", fg=THEME_FG, bg=THEME_ACCENT, command=emcaptcha5)
+    accountframe.codebtn.place(x=350, y=170, width=80, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check2faagainagain)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def checkpasswordlogin():
+    global accountframe
+    global username
+    global passwordactual
+    un = accountframe.usernameentry.get()
+    pw = accountframe.passwordentry.get()
+    accountframe.wrongtext.destroy()
+    if un != username or pw != passwordactual:
+        accountframe.wrongtext = tk.Label(accountframe, text="Incorrect username or passowrd", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=220, y=217, width=150, height=16)
+    else:
+        account24()
+
+def account23():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    thlogopath = os.path.join(BASE_DIR, "assets", "images", "tankhublogo.png")
+    accountframe.thlogo_img = ImageTk.PhotoImage(Image.open(thlogopath).resize((160, 60)))
+    thlogo = tk.Label(accountframe, image=accountframe.thlogo_img)
+    thlogo.place(x=220, y=30, width=160, height=60)
+    sometext = tk.Label(accountframe, text="Log into your account", font=("Helvetica", 14, "bold"))
+    sometext.place(x=205, y=100, width=200, height=30)
+    usernamelabel = tk.Label(accountframe, text="Username*", font=("Helvetica", 6))
+    usernamelabel.place(x=220, y=124, width=45, height=16)
+    passwordlabel = tk.Label(accountframe, text="Password*", font=("Helvetica", 6))
+    passwordlabel.place(x=220, y=170, width=43, height=16)
+    accountframe.usernameentry = tk.Entry(accountframe)
+    accountframe.usernameentry.place(x=220, y=140, width=160, height=30)
+    accountframe.passwordentry = tk.Entry(accountframe, show="*")
+    accountframe.passwordentry.place(x=220, y=186, width=160, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=checkpasswordlogin)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def account22():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Password successfully changed!", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
+    accountframe.sometext.place(x=140, y=50, width=320, height=30)
+    accountframe.somemoretext = tk.Label(accountframe, text="Log in again to finish the process.", fg=THEME_FG, bg=THEME_BG)
+    accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_BG, command=account23)
+    accountframe.nextbtn.place(x=255, y=130, width=90, height=30)
+
+def checkpasswordstrengthagain(password):
+    global accountframe
+    if len(password) < 8 or not any(char.isdigit() for char in password) or not any(char.isalpha() for char in password) or not any(char.isupper() for char in password) or not any(char.islower() for char in password) or not any(char in "!@#$%^&*()-_=+[{]}\\|;:'\",<.>/?`~" for char in password):
+        accountframe.wrongtext.destroy()
+        accountframe.wrongtext = tk.Label(accountframe, text="Password needs to include the following:\n- At least 8 characters\n- At least 1 number\n- At least 1 uppercase letter\n- At least 1 lowercase letter\n- At least 1 special character", font=("Helvetica", 6, "italic"), fg="#bb3e3e", justify="left")
+        accountframe.wrongtext.place(x=220, y=261, width=140, height=55)
+    else:
+        account22()
+
+def checknewpassword():
+    global accountframe
+    global passwordactual
+    passwordactual = accountframe.passwordentry.get()
+    cfmpassword = accountframe.cfmpasswordentry.get()
+    accountframe.wrongtext.destroy()
+    if passwordactual == "" or cfmpassword == "":
+        accountframe.wrongtext = tk.Label(accountframe, text="Please fill in all required fields!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=220, y=261, width=150, height=16)
+    elif passwordactual != cfmpassword:
+        accountframe.wrongtext = tk.Label(accountframe, text="Passwords do not match!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=220, y=261, width=91, height=16)
+    elif passwordactual == passwordtroll:
+        accountframe.wrongtext = tk.Label(accountframe, text="Password cannot be the same as your previous passwords.", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=220, y=261, width=200, height=16)
+    else:
+        checkpasswordstrengthagain(passwordactual)
+
+def account21():
+    global accountframe
+    accountframe = tk.Frame(main_frame)
+    accountframe.place(x=0, y=30, width=600, height=370)
+    thlogopath = os.path.join(BASE_DIR, "assets", "images", "tankhublogo.png")
+    accountframe.thlogo_img = ImageTk.PhotoImage(Image.open(thlogopath).resize((160, 60)))
+    thlogo = tk.Label(accountframe, image=accountframe.thlogo_img)
+    thlogo.place(x=220, y=30, width=160, height=60)
+    sometext = tk.Label(accountframe, text="Enter a new password", font=("Helvetica", 14, "bold"))
+    sometext.place(x=210, y=90, width=180, height=30)
+    passwordlabel = tk.Label(accountframe, text="Password*", font=("Helvetica", 6))
+    passwordlabel.place(x=220, y=170, width=43, height=16)
+    cfmpasswordlabel = tk.Label(accountframe, text="Confirm Password*", font=("Helvetica", 6))
+    cfmpasswordlabel.place(x=220, y=216, width=70, height=16)
+    accountframe.passwordentry = tk.Entry(accountframe, show="*")
+    accountframe.passwordentry.place(x=220, y=186, width=160, height=30)
+    accountframe.cfmpasswordentry = tk.Entry(accountframe, show="*")
+    accountframe.cfmpasswordentry.place(x=220, y=232, width=160, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=checknewpassword)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def check4fa():
+    global accountframe
+    global authcode
+    code = accountframe.enterauthcode.get()
+    accountframe.wrongtext.destroy()
+    if code != authcode:
+        accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code == authcode:
+        for widget in accountframe.winfo_children():
+            widget.destroy()
+        account21()
+
+def account20():
+    global accountframe
+    global enterintoauth
+    enterintoauth = generate.code()
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Four-Factor Authentication (4FA)", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
+    accountframe.sometext.place(x=140, y=50, width=320, height=30)
+    accountframe.somemoretext = tk.Label(accountframe, text="Enter the code from authenticator app:", fg=THEME_FG, bg=THEME_BG)
+    accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
+    accountframe.enterauthcode = tk.Entry(accountframe)
+    accountframe.enterauthcode.place(x=250, y=130, width=100, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check4fa)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def check3faagain():
+    global accountframe
+    global mgcode2actual
+    number = accountframe.numberentry.get()
+    code = accountframe.codeentry.get()
+    accountframe.wrongtext.destroy()
+    if number != phonenumber:
+        accountframe.wrongtext = tk.Label(accountframe, text="Please enter a valid phone number!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=160, height=16)
+    elif code != mgcode2actual:
+        accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code == mgcode2actual:
+        account20()
+
+def captchacheck8():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.numberentry.get() == phonenumber:
+        accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
         accountframe.successtext.place(x=150, y=201, width=300, height=16)
         root.after(5000, accountframe.successtext.destroy)
-        emailcode1()
-        account9andahalf()
+        messagecode3()
+        account18andahalf()
     else:
-        account9andahalf()
+        account18andahalf()
+
+def mgcaptcha4():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck8)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe)
+
+def account19andahalf(seconds=30):
+    global accountframe
+    accountframe.codebtnmg.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtnmg.config(text=f'Resend ({seconds})')
+        root.after(1000, account19andahalf, seconds - 1)
+    else:
+        accountframe.codebtnmg.config(state="normal", text="Resend", command=mgcaptcha4)
+
+def account19andaquarter():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=290, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account19andahalf()
+
+def account18andthreequarters(seconds=30):
+    global accountframe
+    accountframe.codebtnmg.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtnmg.config(text=f'Resend ({seconds})')
+        root.after(1000, account18andthreequarters, seconds - 1)
+    else:
+        accountframe.codebtnmg.config(state="normal", text="Resend", command=mgcaptcha3)
+
+def account18andahalf():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=290, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account18andthreequarters()
+
+def captchacheck7():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.numberentry.get() == phonenumber:
+        account19andaquarter()
+    else:
+        account18andahalf()
+
+def mgcaptcha3():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck7)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe)
+
+def account17():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Three-Factor Authentication (3FA)", font=("Helvetica", 14, "bold"))
+    accountframe.sometext.place(x=135, y=110, width=310, height=30)
+    accountframe.numbertext = tk.Label(accountframe, text="Phone Number", fg=THEME_FG, bg=THEME_BG)
+    accountframe.numbertext.place(x=150, y=140, width=90, height=30)
+    accountframe.codetext = tk.Label(accountframe, text="Code", fg=THEME_FG, bg=THEME_BG)
+    accountframe.codetext.place(x=150, y=170, width=40, height=30)
+    accountframe.numberentry = tk.Entry(accountframe)
+    accountframe.numberentry.place(x=240, y=140, width=190, height=30)
+    accountframe.codeentry = tk.Entry(accountframe)
+    accountframe.codeentry.place(x=190, y=170, width=160, height=30)
+    accountframe.codebtnmg = tk.Button(accountframe, text="Get code", fg=THEME_FG, bg=THEME_BG, command=mgcaptcha3)
+    accountframe.codebtnmg.place(x=350, y=170, width=80, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check3faagain)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def check2faagain():
+    global accountframe
+    global emcodeactual
+    email = accountframe.emailentry.get()
+    code = accountframe.codeentry.get()
+    accountframe.wrongtext.destroy()
+    if email != "joshhaboosh@kgoomail.com":
+        accountframe.wrongtext = tk.Label(accountframe, text="Please enter a valid email!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code != emcodeactual:
+        accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code == emcodeactual:
+        account17()
+        
+def captchacheck6():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
+        emailcode1()
+        account15andahalf()
+    else:
+        account15andahalf()
 
 def emcaptcha4():
     global accountframe
@@ -591,46 +1331,45 @@ def emcaptcha4():
     accountframe.captchaframe.checkthing = tk.IntVar()
     accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
     accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
-    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck2)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck6)
     accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
     accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
 
-def account10andahalf(seconds=30):
+def account16andahalf(seconds=30):
     global accountframe
     accountframe.codebtn.config(state="disabled")
     if seconds > 0:
         accountframe.codebtn.config(text=f'Resend ({seconds})')
-        root.after(1000, account10andahalf, seconds - 1)
+        root.after(1000, account16andahalf, seconds - 1)
     else:
         accountframe.codebtn.config(state="normal", text="Resend", command=emcaptcha4)
 
-def account10andaquarter():
+def account16andaquarter():
     global accountframe
     accountframe.captchaframe.destroy()
     accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
     accountframe.successtext.place(x=150, y=201, width=300, height=16)
     root.after(5000, accountframe.successtext.destroy)
-    emailcode3()
-    account10andahalf()
+    account16andahalf()
 
-def account9andthreequarters(seconds=30):
+def account15andthreequarters(seconds=30):
     global accountframe
     accountframe.codebtn.config(state="disabled")
     if seconds > 0:
         accountframe.codebtn.config(text=f'Resend ({seconds})')
-        root.after(1000, account9andthreequarters, seconds - 1)
+        root.after(1000, account15andthreequarters, seconds - 1)
     else:
         accountframe.codebtn.config(state="normal", text="Resend", command=emcaptcha3)
 
-def account9andahalf():
+def account15andahalf():
     global accountframe
     accountframe.captchaframe.destroy()
     accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
     accountframe.successtext.place(x=150, y=201, width=300, height=16)
     root.after(5000, accountframe.successtext.destroy)
-    account9andthreequarters()
+    account15andthreequarters()
 
-def captchacheck3():
+def captchacheck5():
     global accountframe
     checked = accountframe.captchaframe.checkthing.get()
     accountframe.captchaframe.wrongtext.destroy()
@@ -638,10 +1377,10 @@ def captchacheck3():
         accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
     elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
-        account10andaquarter()
+        emailcode3()
+        account16andaquarter()
     else:
-        account9andahalf()
-
+        account15andahalf()
 
 def emcaptcha3():
     global accountframe
@@ -650,12 +1389,11 @@ def emcaptcha3():
     accountframe.captchaframe.checkthing = tk.IntVar()
     accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
     accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
-    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck3)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck5)
     accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
     accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
 
-
-def account9():
+def account15():
     global accountframe
     global accountframe
     for widget in accountframe.winfo_children():
@@ -676,20 +1414,107 @@ def account9():
     accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
     accountframe.wrongtext = tk.Label(accountframe)
 
-def checkpasswordlogin():
+def checksqans():
     global accountframe
-    global username
-    global password
-    un = accountframe.usernameentry.get()
-    pw = accountframe.passwordentry.get()
     accountframe.wrongtext.destroy()
-    if un != username or pw != password:
-        accountframe.wrongtext = tk.Label(accountframe, text="Incorrect username or passowrd", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
-        accountframe.wrongtext.place(x=220, y=217, width=150, height=16)
-    else:
-        account9()
+    if accountframe.seque1 == "1":
+        if accountframe.enterseque1.get() != sa1:
+            accountframe.wrongtext = tk.Label(accountframe, text="Security question answer incorrect", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+            accountframe.wrongtext.place(x=200, y=161, width=170, height=16)
+        else:
+            account15()
+    elif accountframe.seque1 == "2":
+        if accountframe.enterseque1.get() != sa2:
+            accountframe.wrongtext = tk.Label(accountframe, text="Security question answer incorrect", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+            accountframe.wrongtext.place(x=200, y=161, width=170, height=16)
+        else:
+            account15()
+    elif accountframe.seque1 == "3":
+        if accountframe.enterseque1.get() != sa3:
+            accountframe.wrongtext = tk.Label(accountframe, text="Security question answer incorrect", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+            accountframe.wrongtext.place(x=200, y=161, width=170, height=16)
+        else:
+            account15()
 
-def account8():
+def account14():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.seque1 = ''.join(random.choices(["1", "2", "3"]))
+    accountframe.sometext = tk.Label(accountframe, text="Security Question", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
+    accountframe.sometext.place(x=140, y=50, width=320, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=checksqans)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+    if accountframe.seque1 == "1":
+        accountframe.somemoretext = tk.Label(accountframe, text=f'{sq1}', fg=THEME_FG, bg=THEME_BG)
+        accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
+        accountframe.enterseque1 = tk.Entry(accountframe)
+        accountframe.enterseque1.place(x=200, y=130, width=200, height=30)
+    elif accountframe.seque1 == "2":
+        accountframe.somemoretext = tk.Label(accountframe, text=f'{sq2}', fg=THEME_FG, bg=THEME_BG)
+        accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
+        accountframe.enterseque1 = tk.Entry(accountframe)
+        accountframe.enterseque1.place(x=200, y=130, width=200, height=30)
+    elif accountframe.seque1 == "3":
+        accountframe.somemoretext = tk.Label(accountframe, text=f'{sq3}', fg=THEME_FG, bg=THEME_BG)
+        accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
+        accountframe.enterseque1 = tk.Entry(accountframe)
+        accountframe.enterseque1.place(x=200, y=130, width=200, height=30)
+    
+def checkusername():
+    global accountframe
+    un = accountframe.usernameentry.get()
+    if un != username:
+        accountframe.wrongtext = tk.Label(accountframe, text="Incorrect username", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=220, y=217, width=100, height=16)
+    else:
+        account14()
+
+def account13():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    thlogopath = os.path.join(BASE_DIR, "assets", "images", "tankhublogo.png")
+    accountframe.thlogo_img = ImageTk.PhotoImage(Image.open(thlogopath).resize((160, 60)))
+    thlogo = tk.Label(accountframe, image=accountframe.thlogo_img)
+    thlogo.place(x=220, y=30, width=160, height=60)
+    sometext = tk.Label(accountframe, text="Enter your username", font=("Helvetica", 14, "bold"))
+    sometext.place(x=210, y=100, width=190, height=30)
+    usernamelabel = tk.Label(accountframe, text="Username*", font=("Helvetica", 6))
+    usernamelabel.place(x=220, y=124, width=45, height=16)
+    accountframe.usernameentry = tk.Entry(accountframe)
+    accountframe.usernameentry.place(x=220, y=140, width=160, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=checkusername)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
+
+def account12():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    yesbtn = tk.Button(accountframe, text="Yes", fg=THEME_FG, bg=THEME_ACCENT, command=account13)
+    yesbtn.place(x=190, y=180, width=100, height=30)
+    alsoyesbtn = tk.Button(accountframe, text="Yes", fg=THEME_FG, bg=THEME_ACCENT, command=account13)
+    alsoyesbtn.place(x=310, y=180, width=100, height=30)
+    sometext = tk.Label(accountframe, text="Would you like to reset your password?", wraplength=370, font=("Helvetica", 10))
+    sometext.place(x=120, y=100, width=370, height=70)
+
+def account11():
+    global accountframe
+    accountframe.wrongtext.destroy()
+    accountframe.wrongtext = tk.Label(accountframe, text="Incorrect username or passowrd", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+    accountframe.wrongtext.place(x=220, y=217, width=150, height=16)
+    accountframe.nextbtn.configure(command=account12)
+
+def account10():
+    global accountframe
+    accountframe.wrongtext.destroy()
+    accountframe.wrongtext = tk.Label(accountframe, text="Incorrect username or passowrd", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+    accountframe.wrongtext.place(x=220, y=217, width=150, height=16)
+    accountframe.nextbtn.configure(command=account11)
+
+def account9():
     global accountframe
     for widget in accountframe.winfo_children():
         widget.destroy()
@@ -698,7 +1523,7 @@ def account8():
     thlogo = tk.Label(accountframe, image=accountframe.thlogo_img)
     thlogo.place(x=220, y=30, width=160, height=60)
     sometext = tk.Label(accountframe, text="Log into your account", font=("Helvetica", 14, "bold"))
-    sometext.place(x=210, y=100, width=190, height=30)
+    sometext.place(x=205, y=100, width=200, height=30)
     usernamelabel = tk.Label(accountframe, text="Username*", font=("Helvetica", 6))
     usernamelabel.place(x=220, y=124, width=45, height=16)
     passwordlabel = tk.Label(accountframe, text="Password*", font=("Helvetica", 6))
@@ -707,11 +1532,11 @@ def account8():
     accountframe.usernameentry.place(x=220, y=140, width=160, height=30)
     accountframe.passwordentry = tk.Entry(accountframe, show="*")
     accountframe.passwordentry.place(x=220, y=186, width=160, height=30)
-    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=checkpasswordlogin)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=account10)
     accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
     accountframe.wrongtext = tk.Label(accountframe)
 
-def account7():
+def account8():
     global accountframe
     for widget in accountframe.winfo_children():
         widget.destroy()
@@ -719,21 +1544,140 @@ def account7():
     accountframe.sometext.place(x=140, y=50, width=320, height=30)
     accountframe.somemoretext = tk.Label(accountframe, text="Log in to finish setting up your account.", fg=THEME_FG, bg=THEME_BG)
     accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
-    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_BG, command=account8)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_BG, command=account9)
     accountframe.nextbtn.place(x=255, y=130, width=90, height=30)
 
-def account6():
+def account7():
     global accountframe
     global enterintoauth
-    enterintoauth = codething.generate()
+    enterintoauth = generate.code()
     for widget in accountframe.winfo_children():
         widget.destroy()
-    accountframe.sometext = tk.Label(accountframe, text="Three-Factor Authentication (3FA)", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
+    accountframe.sometext = tk.Label(accountframe, text="Four-Factor Authentication (4FA)", font=("Helvetica", 14, "bold"), fg=THEME_FG, bg=THEME_BG)
     accountframe.sometext.place(x=140, y=50, width=320, height=30)
     accountframe.somemoretext = tk.Label(accountframe, text="Enter this code in your authenticator app:", fg=THEME_FG, bg=THEME_BG)
     accountframe.somemoretext.place(x=175, y=90, width=250, height=30)
     accountframe.enterintoauthcode = tk.Label(accountframe, text=f"{enterintoauth}", fg=THEME_FG, bg=THEME_BG)
     accountframe.enterintoauthcode.place(x=250, y=130, width=100, height=30)
+
+def check3fa():
+    global accountframe
+    global mgcodeactual
+    number = accountframe.numberentry.get()
+    code = accountframe.codeentry.get()
+    accountframe.wrongtext.destroy()
+    if number != phonenumber:
+        accountframe.wrongtext = tk.Label(accountframe, text="Please enter a valid phone number!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=160, height=16)
+    elif code!= mgcodeactual:
+        accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
+    elif code == mgcodeactual:
+        account7()
+    
+def captchacheck4():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.numberentry.get() == phonenumber:
+        accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+        accountframe.successtext.place(x=150, y=201, width=300, height=16)
+        root.after(5000, accountframe.successtext.destroy)
+        messagecode1()
+        account5andahalf()
+    else:
+        account5andahalf()
+
+def mgcaptcha2():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck4)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
+
+def account6andahalf(seconds=30):
+    global accountframe
+    accountframe.codebtnmg.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtnmg.config(text=f'Resend ({seconds})')
+        root.after(1000, account6andahalf, seconds - 1)
+    else:
+        accountframe.codebtnmg.config(state="normal", text="Resend", command=mgcaptcha2)
+
+def account6andaquarter():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=290, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account6andahalf()
+
+def account5andthreequarters(seconds=30):
+    global accountframe
+    accountframe.codebtnmg.config(state="disabled")
+    if seconds > 0:
+        accountframe.codebtnmg.config(text=f'Resend ({seconds})')
+        root.after(1000, account5andthreequarters, seconds - 1)
+    else:
+        accountframe.codebtnmg.config(state="normal", text="Resend", command=mgcaptcha1)
+
+def account5andahalf():
+    global accountframe
+    accountframe.captchaframe.destroy()
+    accountframe.successtext = tk.Label(accountframe, text="Code has been sent to the phone number provided via SMS.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
+    accountframe.successtext.place(x=150, y=201, width=290, height=16)
+    root.after(5000, accountframe.successtext.destroy)
+    account5andthreequarters()
+
+def captchacheck3():
+    global accountframe
+    checked = accountframe.captchaframe.checkthing.get()
+    accountframe.captchaframe.wrongtext.destroy()
+    if checked == 0:
+        accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
+        accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
+    elif accountframe.numberentry.get() == phonenumber:
+        account6andaquarter()
+    else:
+        account5andahalf()
+
+def mgcaptcha1():
+    global accountframe
+    accountframe.captchaframe = tk.Frame(accountframe)
+    accountframe.captchaframe.place(x=150, y=210, width=280, height=90)
+    accountframe.captchaframe.checkthing = tk.IntVar()
+    accountframe.captchaframe.check = tk.Checkbutton(accountframe.captchaframe, text="I am not a robot", variable=accountframe.captchaframe.checkthing, fg=THEME_FG, bg=THEME_BG)
+    accountframe.captchaframe.check.place(x=80, y=10, width=120, height=20)
+    accountframe.captchaframe.cfmbtn = tk.Button(accountframe.captchaframe, text="Confirm", fg=THEME_FG, bg=THEME_ACCENT, command=captchacheck3)
+    accountframe.captchaframe.cfmbtn.place(x=90, y=50, width=100, height=30)
+    accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe)
+
+def account4():
+    global accountframe
+    for widget in accountframe.winfo_children():
+        widget.destroy()
+    accountframe.sometext = tk.Label(accountframe, text="Three-Factor Authentication (3FA)", font=("Helvetica", 14, "bold"))
+    accountframe.sometext.place(x=135, y=110, width=310, height=30)
+    accountframe.numbertext = tk.Label(accountframe, text="Phone Number", fg=THEME_FG, bg=THEME_BG)
+    accountframe.numbertext.place(x=150, y=140, width=90, height=30)
+    accountframe.codetext = tk.Label(accountframe, text="Code", fg=THEME_FG, bg=THEME_BG)
+    accountframe.codetext.place(x=150, y=170, width=40, height=30)
+    accountframe.numberentry = tk.Entry(accountframe)
+    accountframe.numberentry.place(x=240, y=140, width=190, height=30)
+    accountframe.codeentry = tk.Entry(accountframe)
+    accountframe.codeentry.place(x=190, y=170, width=160, height=30)
+    accountframe.codebtnmg = tk.Button(accountframe, text="Get code", fg=THEME_FG, bg=THEME_ACCENT, command=mgcaptcha1)
+    accountframe.codebtnmg.place(x=350, y=170, width=80, height=30)
+    accountframe.nextbtn = tk.Button(accountframe, text="Next", fg=THEME_FG, bg=THEME_ACCENT, command=check3fa)
+    accountframe.nextbtn.place(x=255, y=330, width=90, height=30)
+    accountframe.wrongtext = tk.Label(accountframe)
 
 def check2fa():
     global accountframe
@@ -741,14 +1685,14 @@ def check2fa():
     email = accountframe.emailentry.get()
     code = accountframe.codeentry.get()
     accountframe.wrongtext.destroy()
-    if email == "":
+    if email != "joshhaboosh@kgoomail.com":
         accountframe.wrongtext = tk.Label(accountframe, text="Please enter a valid email!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
     elif code != emcodeactual:
         accountframe.wrongtext = tk.Label(accountframe, text="Invalid code, please try again", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.wrongtext.place(x=150, y=201, width=150, height=16)
     elif code == emcodeactual:
-        account6()
+        account4()
         
 def captchacheck2():
     global accountframe
@@ -758,10 +1702,6 @@ def captchacheck2():
         accountframe.captchaframe.wrongtext = tk.Label(accountframe.captchaframe, text="Please check this box", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.captchaframe.wrongtext.place(x=100, y=30, width=80, height=16)
     elif accountframe.emailentry.get() == "joshhaboosh@kgoomail.com":
-        accountframe.captchaframe.destroy()
-        accountframe.successtext = tk.Label(accountframe, text="Code has been sent, please check your spam and trash folders as well.", font=("Helvetica", 6, "italic"), fg="#2cbc00")
-        accountframe.successtext.place(x=150, y=201, width=300, height=16)
-        root.after(5000, accountframe.successtext.destroy)
         emailcode1()
         account3andahalf()
     else:
@@ -858,21 +1798,28 @@ def account3():
 
 def checksq():
     global accountframe
+    global sq1
+    global sa1
+    global sq2
+    global sa2
+    global sq3
+    global sa3
     sq1 = accountframe.sq1.get()
     sq2 = accountframe.sq2.get()
     sq3 = accountframe.sq3.get()
-    sq1ans = accountframe.sq1entry.get()
-    sq2ans = accountframe.sq2entry.get()
-    sq3ans = accountframe.sq3entry.get()
+    sa1 = accountframe.sq1entry.get()
+    sa2 = accountframe.sq2entry.get()
+    sa3 = accountframe.sq3entry.get()
     accountframe.wrongtext.destroy()
     if sq1 == sq2 or sq1 == sq3 or sq2 == sq3:
         accountframe.wrongtext = tk.Label(accountframe, text="Please select different security questions for every entry!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.wrongtext.place(x=215, y=299, width=190, height=16)
-    elif sq1 == "Select a security question" or sq2 == "Select a security question" or sq3 == "Select a security question" or sq1ans == "" or sq2ans == "" or sq3ans == "":
+    elif sq1 == "Select a security question" or sq2 == "Select a security question" or sq3 == "Select a security question" or sa1 == "" or sa2 == "" or sa3 == "":
         accountframe.wrongtext = tk.Label(accountframe, text="Please fill in all required fields!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.wrongtext.place(x=215, y=299, width=150, height=16)
     else:
         account3()
+
 
 def account2():
     global accountframe
@@ -969,19 +1916,19 @@ def checkpasswordstrength(password):
 def checkpassword():
     global accountframe
     global username
-    global password
+    global passwordtroll
     username = accountframe.usernameentry.get()
-    password = accountframe.passwordentry.get()
+    passwordtroll = accountframe.passwordentry.get()
     cfmpassword = accountframe.cfmpasswordentry.get()
     accountframe.wrongtext.destroy()
-    if username == "" or password == "" or cfmpassword == "":
+    if username == "" or passwordtroll == "" or cfmpassword == "":
         accountframe.wrongtext = tk.Label(accountframe, text="Please fill in all required fields!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.wrongtext.place(x=220, y=261, width=150, height=16)
-    elif password != cfmpassword:
+    elif passwordtroll != cfmpassword:
         accountframe.wrongtext = tk.Label(accountframe, text="Passwords do not match!", font=("Helvetica", 6, "italic"), fg="#bb3e3e")
         accountframe.wrongtext.place(x=220, y=261, width=91, height=16)
     else:
-        checkpasswordstrength(password)
+        checkpasswordstrength(passwordtroll)
 
 def loadeverything():
     global tabswitcherac
@@ -989,7 +1936,9 @@ def loadeverything():
     global tabswitcherau
     global accountframe
     global emailframe
+    global messageframe
     global authenticatorframe
+    global phonenumber
     for widget in main_frame.winfo_children():
         widget.destroy()
     bgmpath = os.path.join(BASE_DIR, "assets", "sounds", "music.mp3")
@@ -1073,30 +2022,61 @@ def loadeverything():
     sometext.place(x=120, y=30, width=360, height=30)
     authenticatorframe.addbtn = tk.Button(authenticatorframe, text="+", fg=THEME_FG, bg=THEME_BG, command=auth1)
     authenticatorframe.addbtn.place(x=560, y=15, width=30, height=30)
+    phonenumber = generate.phonenumber()
+    messageframe = tk.Frame(main_frame, bg=THEME_BG)
+    messageframe.place(x=0, y=30, width=600, height=370)
+    messageframe.listframething = tk.Frame(messageframe, bg=THEME_BG)
+    messageframe.listframething.place(x=0, y=0, width=180, height=370)
+    messageframe.messageframething = tk.Frame(messageframe, bg="#d9d9d9")
+    messageframe.messageframething.place(x=180, y=0, width=420, height=370)
+    messageframe.listframething.sometext = tk.Label(messageframe.listframething, text="Nothing here yet :(")
+    messageframe.listframething.sometext.place(x=30, y=20, width=120, height=30)
+    messageframe.listframething.somemoretext = tk.Label(messageframe.listframething, text="How about getting some friends?", font=("Helvetica", 5))
+    messageframe.listframething.somemoretext.place(x=35, y=50, width=110, height=16)
+    profilebtnpath = os.path.join(BASE_DIR, "assets", "images", "profile.png")
+    messageframe.messageframething.profilebtn_img = ImageTk.PhotoImage(Image.open(profilebtnpath).resize((30,30)))
+    messageframe.messageframething.profilebutton = tk.Button(messageframe.messageframething, image=messageframe.messageframething.profilebtn_img, command=profilebuttonmg)
+    messageframe.messageframething.profilebutton.place(x=380, y=10, width=30, height=30)
     tabswitcherac = tk.Frame(main_frame, bg="#838383")
     tabswitcherac.place(x=0, y=0, width=600, height=30)
     acac = tk.Label(tabswitcherac, text="Account", fg=THEME_FG, bg=THEME_BG)
     acac.place(x=0, y=0, width=90, height=30)
     acem = tk.Button(tabswitcherac, text="Email", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherem.tkraise(), emailframe.tkraise()])
     acem.place(x=90, y=0, width=90, height=30)
+    acmg = tk.Button(tabswitcherac, text="Messages", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitchermg.tkraise(), messageframe.tkraise()])
+    acmg.place(x=180, y=0, width=90, height=30)
     acau = tk.Button(tabswitcherac, text="Authenticator", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherau.tkraise(), authenticatorframe.tkraise()]) 
-    acau.place(x=180, y=0, width=90, height=30)
+    acau.place(x=270, y=0, width=90, height=30)
     tabswitcherem = tk.Frame(main_frame, bg="#838383")
     tabswitcherem.place(x=0, y=0, width=600, height=30)
     emac = tk.Button(tabswitcherem, text="Account", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherac.tkraise(), accountframe.tkraise()])
     emac.place(x=0, y=0, width=90, height=30)
     emem = tk.Label(tabswitcherem, text="Email", fg=THEME_FG, bg=THEME_BG)
     emem.place(x=90, y=0, width=90, height=30)
+    emmg = tk.Button(tabswitcherem, text="Messages", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitchermg.tkraise(), messageframe.tkraise()])
+    emmg.place(x=180, y=0, width=90, height=30)
     emau = tk.Button(tabswitcherem, text="Authenticator", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherau.tkraise(), authenticatorframe.tkraise()])
-    emau.place(x=180, y=0, width=90, height=30)
+    emau.place(x=270, y=0, width=90, height=30)
+    tabswitchermg = tk.Frame(main_frame, bg="#838383")
+    tabswitchermg.place(x=0, y=0, width=600, height=30)
+    mgac = tk.Button(tabswitchermg, text="Account", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherac.tkraise(), accountframe.tkraise()])
+    mgac.place(x=0, y=0, width=90, height=30)
+    mgem = tk.Button(tabswitchermg, text="Email", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherem.tkraise(), emailframe.tkraise()])
+    mgem.place(x=90, y=0, width=90, height=30)
+    mgmg = tk.Label(tabswitchermg, text="Messages", fg=THEME_FG, bg=THEME_BG)
+    mgmg.place(x=180, y=0, width=90, height=30)
+    mgau = tk.Button(tabswitchermg, text="Authenticator", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherau.tkraise(), authenticatorframe.tkraise()])
+    mgau.place(x=270, y=0, width=90, height=30)
     tabswitcherau = tk.Frame(main_frame, bg="#838383")
     tabswitcherau.place(x=0, y=0, width=600, height=30)
     auac = tk.Button(tabswitcherau, text="Account", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherac.tkraise(), accountframe.tkraise()])
     auac.place(x=0, y=0, width=90, height=30)
     auem = tk.Button(tabswitcherau, text="Email", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitcherem.tkraise(), emailframe.tkraise()])
     auem.place(x=90, y=0, width=90, height=30)
+    aumg = tk.Button(tabswitcherau, text="Messages", fg=THEME_FG, bg="#d9d9d9", command=lambda: [tabswitchermg.tkraise(), messageframe.tkraise()])
+    aumg.place(x=180, y=0, width=90, height=30)
     auau = tk.Label(tabswitcherau, text="Authenticator", fg=THEME_FG, bg=THEME_BG)
-    auau.place(x=180, y=0, width=90, height=30)
+    auau.place(x=270, y=0, width=90, height=30)
     accountframe.tkraise()
     tabswitcherac.tkraise()
 
