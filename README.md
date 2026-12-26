@@ -22,16 +22,16 @@ run the following commands to run the executable on macos
 ### Required Dependencies: pillow, pygame-ce, tkcalendar
 
 windows:
-install python, then cd to the directory where budget silly wisher is and run
+install python, then cd to the directory where the python file is and run
 
 ```python account-creation-speedrun.py```
 
 macos:
-cd to the directory where budget silly wisher is and run
+cd to the directory where the python file is and run
 
 ```python3 account-creation-speedrun.py```
 
 linux:
-cd to the directory where budget silly wisher is and run
+cd to the directory where the python file is and run
 
 ```python3 account-creation-speedrun.py```
